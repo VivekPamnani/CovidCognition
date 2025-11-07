@@ -1,0 +1,717 @@
+# enter code
+bitmaps
+  p003a
+  p003b
+  p004a
+  p004b
+  p006a
+  p006b
+  p007a
+  p007b
+  p008a
+  p008b
+  p009a
+  p009b
+  p010a
+  p010b
+  p011a
+  p011b
+  p012a
+  p012b
+  p013a
+  p013b
+  p014a
+  p014b
+  p017a
+  p017b
+  p018a
+  p018b
+  p021a
+  p021b
+  p022a
+  p022b
+  p023a
+  p023b
+  p024a
+  p024b
+  p026a
+  p026b
+  p027a
+  p027b
+  p028a
+  p028b
+  p029a
+  p029b
+  p030a
+  p030b
+  p033a
+  p033b
+  p034a
+  p034b
+  p035a
+  p035b
+  p037a
+  p037b
+  p039a
+  p039b
+  p040a
+  p040b
+  p041a
+  p041b
+  p043a
+  p043b
+  p044a
+  p044b
+  p045a
+  p045b
+  p046a
+  p046b
+  p047a
+  p047b
+  p051a
+  p051b
+  p052a
+  p052b
+  p057a
+  p057b
+  p059a
+  p059b
+  p064a
+  p064b
+  p066a
+  p066b
+  p067a
+  p067b
+  p068a
+  p068b
+  p069a
+  p069b
+  p070a
+  p070b
+  p071a
+  p071b
+  p072a
+  p072b
+  p075a
+  p075b
+  p076a
+  p076b
+  p077a
+  p077b
+  p080a
+  p080b
+  p084a
+  p084b
+  p087a
+  p087b
+  p088a
+  p088b
+  p089a
+  p089b
+  p090a
+  p090b
+  p091a
+  p091b
+  p092a
+  p092b
+  p093a
+  p093b
+  p097a
+  p097b
+  p101a
+  p101b
+  p103a
+  p103b
+  p106a
+  p106b
+  p107a
+  p107b
+  p109a
+  p109b
+  p110a
+  p110b
+  p112a
+  p112b
+  p113a
+  p113b
+  p114a
+  p114b
+  p115a
+  p115b
+  p116a
+  p116b
+  p117a
+  p117b
+  p118a
+  p118b
+  p119a
+  p119b
+  p121a
+  p121b
+  p122a
+  p122b
+  p124a
+  p124b
+  p125a
+  p125b
+  p126a
+  p126b
+  p128a
+  p128b
+  p130a
+  p130b
+  p132a
+  p132b
+  p133a
+  p133b
+  p134a
+  p134b
+  p136a
+  p136b
+  p138a
+  p138b
+  p139a
+  p139b
+  p141a
+  p141b
+  p142a
+  p142b
+  p143a
+  p143b
+  p146a
+  p146b
+  p150a
+  p150b
+  p152a
+  p152b
+  p157a
+  p157b
+  p159a
+  p159b
+  p160a
+  p160b
+  p161a
+  p161b
+  p163a
+  p163b
+  p164a
+  p164b
+  p165a
+  p165b
+  p166a
+  p166b
+  p168a
+  p168b
+  p169a
+  p169b
+  p170a
+  p170b
+  p171a
+  p171b
+  p172a
+  p172b
+  p173a
+  p173b
+  p175a
+  p175b
+  p176a
+  p176b
+  p177a
+  p177b
+  p178a
+  p178b
+  p179a
+  p179b
+  p182a
+  p182b
+  p184a
+  p184b
+  p185a
+  p185b
+  p186a
+  p186b
+  p187a
+  p187b
+  p188a
+  p188b
+  p190a
+  p190b
+  p191a
+  p191b
+  p192a
+  p192b
+  mst_phase1_ins_1
+  mst_phase1_ins_2
+  mst_phase2_ins_1
+  mst_phase2_ins_2
+
+fonts
+  arial 20 textcolor black
+
+options
+  bitmapdir set_2_1
+  fullscreen
+  scale
+  resolution 1024 768 
+  background color white
+  ## lure vars
+  set &&lure1_a
+  set &&lure1_b
+  set &&lure2_a
+  set &&lure2_b
+  set &&lure3_a
+  set &&lure3_b
+  set &&lure4_a
+  set &&lure4_b
+  set &&lure5_a
+  set &&lure5_b
+  ## lure copies
+  set &&test1_a
+  set &&test2_a
+  set &&test3_a
+  set &&test4_a
+  set &&test5_a
+  set &&test1_b
+  set &&test2_b
+  set &&test3_b
+  set &&test4_b
+  set &&test5_b
+  # counter
+  set &len 0
+  # lures
+  set &&lures_a
+  set &&lures_b
+  # reps
+  set &&reps
+  set &&reps_enc
+  # foils
+  set &&foils
+
+table My_Large_Table
+  include set_2_1_bins.txt
+
+task test_images
+  table My_Large_Table
+  show bitmap @1 -300 0
+  show bitmap @2 300 0
+  delay 2000
+  clear -1
+  clear -1
+  delay 200
+
+task set_lure1_bins
+  table My_Large_Table
+  text color black
+  if @3 == 1
+    set &&lure1_a append @1
+    set &&lure1_b append @2
+  fi
+  set &len &&lure1_a size
+  if &len == 24
+    end tasklist
+  fi
+
+task set_lure2_bins
+  table My_Large_Table
+  text color black
+  if @3 == 2
+    set &&lure2_a append @1
+    set &&lure2_b append @2
+  fi
+  set &len &&lure2_a size
+  if &len == 24
+    end tasklist
+  fi
+
+task set_lure3_bins
+  table My_Large_Table
+  text color black
+  if @3 == 3
+    set &&lure3_a append @1
+    set &&lure3_b append @2
+  fi
+  set &len &&lure3_a size
+  if &len == 24
+    end tasklist
+  fi
+
+task set_lure4_bins
+  table My_Large_Table
+  text color black
+  if @3 == 4
+    set &&lure4_a append @1
+    set &&lure4_b append @2
+  fi
+  set &len &&lure4_a size
+  if &len == 24
+    end tasklist
+  fi
+
+task set_lure5_bins
+  table My_Large_Table
+  text color black
+  if @3 == 5
+    set &&lure5_a append @1
+    set &&lure5_b append @2
+  fi
+  set &len &&lure5_a size
+  if &len == 24
+    end tasklist
+  fi
+
+task set_lures_bin
+  # setting _a_ names
+  set $t &&lure1_a remove first
+  set &&lures_a append $t
+  set $t &&lure2_a remove first
+  set &&lures_a append $t
+  set $t &&lure3_a remove first
+  set &&lures_a append $t
+  set $t &&lure4_a remove first
+  set &&lures_a append $t
+  set $t &&lure5_a remove first
+  set &&lures_a append $t
+  # setting _b_ names
+  set $t &&lure1_b remove first
+  set &&lures_b append $t
+  set $t &&lure2_b remove first
+  set &&lures_b append $t
+  set $t &&lure3_b remove first
+  set &&lures_b append $t
+  set $t &&lure4_b remove first
+  set &&lures_b append $t
+  set $t &&lure5_b remove first
+  set &&lures_b append $t
+
+task set_reps_bin
+  set $t &&lure1_a remove first
+  set &&reps append $t
+  set $t &&lure2_a remove first
+  set &&reps append $t
+  set $t &&lure3_a remove first
+  set &&reps append $t
+  set $t &&lure4_a remove first
+  set &&reps append $t
+  set $t &&lure5_a remove first
+  set &&reps append $t
+
+task set_foils_bin
+  set $t &&reps remove first
+  set &&foils append $t
+
+task mst_test
+  keys v b n
+  set %blk "testing"
+  set $pressed_key -1
+  # 1 - old; 2 - similar; 3 - new;
+  set $trial_type &&trials remove first
+  if $trial_type == 1
+    set $t &&reps remove first
+    show bitmap $t
+    readkey 1 2000
+    if STATUS != TIMEOUT
+        set $my_rt RT
+        set $remaining_time expression 2000 - RT
+        delay $remaining_time
+        set $remaining_time 500
+    fi
+    if STATUS == CORRECT
+      set $score 1
+    fi
+    clear -1
+    if STATUS == TIMEOUT
+      readkey 1 500
+      set $remaining_time 0
+      if STATUS != TIMEOUT
+        set $my_rt expression RT + 2000
+        set $remaining_time expression 500 - RT
+      fi
+      if STATUS == CORRECT
+        set $score 1
+      fi
+    fi
+    delay $remaining_time
+  fi
+  if $trial_type == 2
+    set $t &&lures_b remove first
+    show bitmap $t
+    readkey 2 2000
+    if STATUS != TIMEOUT
+        set $my_rt RT
+        set $remaining_time expression 2000 - RT
+        delay $remaining_time
+        set $remaining_time 500
+    fi
+    if STATUS == CORRECT
+      set $score 1
+    fi
+    clear -1
+    if STATUS == TIMEOUT
+      readkey 2 500
+      set $remaining_time 0
+      if STATUS != TIMEOUT
+        set $my_rt expression RT + 2000
+        set $remaining_time expression 500 - RT
+      fi
+      if STATUS == CORRECT
+        set $score 1
+      fi
+    fi
+    delay $remaining_time
+  fi
+  if $trial_type == 3
+    set $t &&foils remove first
+    show bitmap $t
+    readkey 3 2000
+    if STATUS != TIMEOUT
+        set $my_rt RT
+        set $remaining_time expression 2000 - RT
+        delay $remaining_time
+        set $remaining_time 500
+    fi
+    if STATUS == CORRECT
+      set $score 1
+    fi
+    clear -1
+    if STATUS == TIMEOUT
+      readkey 3 500
+      set $remaining_time 0
+      if STATUS != TIMEOUT
+        set $my_rt expression RT + 2000
+        set $remaining_time expression 500 - RT
+      fi
+      if STATUS == CORRECT
+        set $score 1
+      fi
+    fi
+    delay $remaining_time
+  fi
+  if STATUS != TIMEOUT
+    set $pressed_key KEY
+  fi
+  save %blk $t $trial_type $pressed_key $score $my_rt
+
+task mst_enc_dep
+  keys i o
+  set $score 0
+  set $my_rt 0
+  set $trial_type random 1 2
+  # 1 - lure; 2 - rep;
+  if $trial_type == 2
+    show text "trial type 2: rep"
+    delay 1000
+    clear -1
+    set $t &&reps_enc remove first
+    show bitmap $t
+    readkey 1 2000
+    if STATUS != TIMEOUT
+        set $my_rt RT
+        set $remaining_time expression 2000 - RT
+        delay $remaining_time
+    fi
+    if STATUS == CORRECT
+      set $score 1
+    fi
+    clear -1
+    if STATUS == TIMEOUT
+      readkey 1 500
+      set $my_rt expression RT + 2000
+      if STATUS == CORRECT
+        set $score 1
+      fi
+    fi
+    set $remaining_time expression 2500 - RT
+    delay $remaining_time
+  fi
+  if $trial_type == 1
+    show text "trial type 1: lure"
+    delay 1000
+    clear -1
+    set $t &&lures_a remove first
+    show bitmap $t
+    readkey 2 2000
+    if STATUS != TIMEOUT
+        set $my_rt RT
+        set $remaining_time expression 2000 - RT
+        delay $remaining_time
+    fi
+    if STATUS == CORRECT
+      set $score 1
+    fi
+    clear -1
+    if STATUS == TIMEOUT
+      readkey 2 500
+      set $my_rt expression RT + 2000
+      if STATUS == CORRECT
+        set $score 1
+      fi
+    fi
+    set $remaining_time expression 2500 - RT
+    delay $remaining_time
+  fi
+  save $t $trial_type KEY $score $my_rt
+
+task mst_enc
+  keys i o
+  set %blk "encoding"
+  set $pressed_key -1
+  set $score 0
+  set $my_rt 0
+  set $trial_type &&trials remove first
+  # 1 - lure; 2 - rep;
+  # IF LURE/TARGET ITEM
+  if $trial_type == 2
+    set $t &&lures_a remove first
+    show bitmap $t
+    readkey 2 2000
+    if STATUS != TIMEOUT
+        set $my_rt RT
+        set $remaining_time expression 2000 - RT
+        delay $remaining_time
+        set $remaining_time 500
+    fi
+    if STATUS == CORRECT
+      set $score 1
+    fi
+    clear -1
+    if STATUS == TIMEOUT
+      readkey 2 500
+      set $remaining_time 0
+      if STATUS != TIMEOUT
+        set $my_rt expression RT + 2000
+        set $remaining_time expression 500 - RT
+      fi
+      if STATUS == CORRECT
+        set $score 1
+      fi
+    fi
+    delay $remaining_time
+  fi
+  # IF REPEAT ITEM
+  if $trial_type == 1
+    set $t &&reps_enc remove first
+    show bitmap $t
+    readkey 1 2000
+    if STATUS != TIMEOUT
+        set $my_rt RT
+        set $remaining_time expression 2000 - RT
+        delay $remaining_time
+        set $remaining_time 500
+    fi
+    if STATUS == CORRECT
+      set $score 1
+    fi
+    clear -1
+    if STATUS == TIMEOUT
+      readkey 1 500
+      set $remaining_time 0
+      if STATUS != TIMEOUT
+        set $my_rt expression RT + 2000
+        set $remaining_time expression 500 - RT
+      fi
+      if STATUS == CORRECT
+        set $score 1
+      fi
+    fi
+    delay $remaining_time
+  fi
+  if STATUS != TIMEOUT
+    set $pressed_key KEY
+  fi
+  save %blk $t $trial_type $pressed_key $score $my_rt
+
+# message "Coming up: setting lure bins"
+
+task show_loading
+  show text "Please wait. Loading..." 0 0 0 0 0
+  delay 2000
+
+task clear_loading
+  clear -1
+
+block pre
+  tasklist
+    show_loading 1
+  end
+
+block clr
+  tasklist
+    clear_loading 1
+  end
+
+block set_l1
+  tasklist
+    set_lure1_bins 120 all_before_repeat no_repeat
+  end
+
+block set_l2
+  tasklist
+    set_lure2_bins 120 all_before_repeat no_repeat
+  end
+
+block set_l3
+  tasklist
+    set_lure3_bins 120 all_before_repeat no_repeat
+  end
+
+block set_l4
+  tasklist  
+    set_lure4_bins 120 all_before_repeat no_repeat
+  end
+
+block set_l5
+  tasklist
+    set_lure5_bins 120 all_before_repeat no_repeat
+  end
+
+# message "Coming up: setting lures, reps, and foils."
+
+block set_lures
+  tasklist
+    set_lures_bin 8
+  end
+
+block set_reps
+  tasklist
+    set_reps_bin 16
+  end
+  set &&reps shuffle
+
+block set_foils
+  tasklist
+    set_foils_bin 40
+  end
+  set &&reps_enc &&reps
+
+# message "Coming up: shuffling"
+
+block shuffl
+  set &&lures_a shuffle
+  set &&lures_b shuffle
+  set &&reps shuffle
+  set &&reps_enc shuffle
+  set &&foils shuffle
+
+# message "Coming up: Encoding phase x10"
+
+block mst_encoding
+  set &&rng 1 2
+  set &&trials &&rng times 40
+  set &&trials shuffle
+  message mst_phase1_ins_1
+  message mst_phase1_ins_2
+  tasklist
+    mst_enc 80
+  end
+
+# message "Coming up: Testing phase x15"
+
+block mst_testing
+  set &&rng 1 2 3
+  set &&trials &&rng times 40
+  set &&trials shuffle
+  message mst_phase2_ins_1
+  message mst_phase2_ins_2
+  tasklist
+    mst_test 120
+  end

@@ -1,0 +1,282 @@
+# UNIQUE ID
+
+page: begin
+
+l:
+t: info
+q: Hello. Before you start the survey, you must generate a 6 character unique ID. It is very simple, and has 3 parts: <br>
+1. first two initials (lowercase) of your first name <br>
+2. first two initials (lowercase) of your last name <br>
+3. last two digits of your birth year <br>
+<br>
+For example, my name is Vivek Pamnani, and I was born in the year 1999. My unique ID will be vipa99.
+
+l: uid_1
+t: textline
+o: require link
+q: First 2 initials of first name. For example, my first name is "Vivek" so here I would fill "vi". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_2
+t: textline
+o: require link
+q: First 2 initials of last name. For example, my last name is "Pamnani" so here I would fill "pa". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_3
+t: textline
+o: require link
+q: Last 2 digits of your birth year. For example, my birth year is 1999, so here I would fill "99".
+- {require, min=0, max=99, length=2, size=2}
+
+l:
+t: info
+o: link
+q: <b>Why are we asking you to do this?</b><br>
+This unique ID is so we can link your survey response data to any follow-up surveys without collecting any of your personal information.
+
+page: end
+
+l: session_num
+t: set
+- calc 5
+
+l: disc
+t: info
+q: Welcome back! <br>
+In this experiment, you will be playing 3 games (in random order): <br>
+1. Memory Game (NB Game)<br>
+2. Speed Game (SE Game)<br>
+3. MST Game<br>
+For each one, you will be instructed as you play.
+
+random: begin
+
+l: nback
+t: experiment
+- allback
+
+l: nback_break
+t: info
+o: link
+q: You have completed game NB! If you feel tired or fatigued, please take a short break and click the following button to continue when ready. <br>Note that this break is not for you to browse the internet or play music, so please keep your phone away.
+
+l: stroop
+t: experiment
+- stroop_fin
+
+l: stroop_break
+t: info
+o: link
+q: You have completed game SE! If you feel tired or fatigued, please take a short break and click the following button to continue when ready. <br>Note that this break is not for you to browse the internet or play music, so please keep your phone away.
+
+l: mst
+t: experiment
+- MST_40_5
+
+l: mst_break
+t: info
+o: link
+q: You have completed game MST! If you feel tired or fatigued, please take a short break and click the following button to continue when ready. <br>Note that this break is not for you to browse the internet or play music, so please keep your phone away.
+
+random: end
+
+l: message5
+t: info
+q: You made it! Thank you for completing the experiments. <br><br> Now for the last part of the survey, you will be asked questions pertaining to your well-being, general lifestyle/condition, and related to COVID-19 virus.
+
+### ---- PANAS
+
+scale: scalePanas
+- {score=0} very slightly <br> or not at all
+- {score=1} a little
+- {score=2} moderately
+- {score=3} quite a bit
+- {score=4} extremely
+
+scale: scale_PHQ_GAD
+- {score=0} Not at all
+- {score=1} Several days
+- {score=2} More than half the days
+- {score=3} Nearly every day
+
+scale: scale_PSS
+- {score=0} Never
+- {score=1} Almost Never
+- {score=2} Sometimes
+- {score=3} Fairly Often
+- {score=4} Very Often
+
+scale: scale_STAI
+- {score=1} Not at all
+- {score=2} Somewhat
+- {score=3} Moderately so
+- {score=4} Very much so
+
+scale: frequency
+- {score=0} Not at all
+- {score=1} several days
+- {score=2} more than half the days
+- {score=3} nearly every day
+
+scale: frequency3
+- {score=1} I haven’t been doing this at all
+- {score=2} I’ve been doing this a little bit
+- {score=3} I’ve been doing this a medium amount
+- {score=4} I’ve been doing this a lot
+
+# 1,2,4,6,9 are NA
+# 3,5,7,8,10 are PA
+l: panas
+q: Thinking about yourself and how you have been <b>feeling</b> recently (for the past few days, including today), <em>to what extent</em> have you felt:
+o: require link width 50%
+t: scale scalePanas
+- {reverse} Upset
+- {reverse} Hostile
+- Alert
+- {reverse} Ashamed
+- Inspired
+- {reverse} Nervous
+- Determined
+- Attentive
+- {reverse} Afraid
+- Active
+
+l: phq9
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: require link width 50%
+t: scale scale_PHQ_GAD
+- Little interest or pleasure in doing things
+- Feeling down, depressed, or hopeless
+- Trouble falling asleep, staying asleep, or sleeping too much.
+- Feeling tired of having little energy
+- Poor appetite or overeating
+- Feeling bad about yourself - or that you're a failure or have let yourself or your family down.
+- Trouble concentrating on things, such as reading the newspaper or watching television.
+- Moving or speaking so slowly that other people could have noticed. Or, the opposite - being so fidgety or restless that you have been moving around a lot more than usual.
+- Thoughts that you would be better off dead or of hurting yourself in some way.
+
+l: phq9score
+t: set
+- sum $phq9
+
+l: gad7
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: require link width 50%
+t: scale scale_PHQ_GAD
+- Feeling nervous, anxious, or on edge
+- Not being able to stop or control worrying
+- Worrying too much about different things
+- Trouble relaxing
+- Being so restless that it is hard to sit still
+- Becoming easily annoyed or irritable
+- Feeling afraid as if something awful might happen
+
+l: gad7score
+t: set
+- sum $gad7
+
+l: stait5
+q: A number of statements which people have used to describe themselves are given below. Read each statement and then mark the option at the end of the statement that indicates HOW YOU GENERALLY FEEL. There are no right or wrong answers. Do not spend too much time on any one statement but give the answer which seems to describe how you generally feel.
+o: require link width 50%
+t: scale scale_STAI
+- I feel that difficulties are piling up so that I cannot overcome them.
+- I worry too much over something that really doesn't matter.
+- Some unimportant thoughts run through my mind and bothers me.
+- I take disappointments so keenly that i can't put them out of my mind.
+- I get in a state of tension or turmoil as I think over my recent concerns and interests.
+
+l: staiTscore
+t: set
+- sum $stait5
+
+l: pss
+q: The questions below ask you about your feelings and thoughts during the last month. In each case, please indicate by marking how often you felt or thought a certain way.
+o: require link width 50%
+t: scale scale_PSS
+- In the last month, how often have you been upset because of something that happened unexpectedly?
+- In the last month, how often have you felt that you were unable to control the important things in your life?
+- In the last month, how often have you felt nervous and “stressed”?
+- {reverse} In the last month, how often have you felt confident about your ability to handle your personal problems?
+- {reverse} In the last month, how often have you felt that things were going your way?
+- In the last month, how often have you found that you could not cope with all the things that you had to do?
+- {reverse} In the last month, how often have you been able to control irritations in your life?
+- {reverse} In the last month, how often have you felt that you were on top of things?
+- In the last month, how often have you been angered because of things that happened that were outside of your control?
+- In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?
+
+l: pssscore
+t: set
+- sum $pss
+
+l: bogusques5
+t: radio
+q: You are in a running race, and you overtake the person in third place. What place are you in now?
+- First
+- Second
+- Third
+- Fourth
+- Fifth
+- Sixth
+- Seventh
+- Not sure
+
+# KEEP THIS AFTER session_num CALC
+
+page: begin
+
+l: covidvaccinestatus
+t: radio
+o: require link
+q: Please select one option that indicates your current COVID19 vaccination status.
+- Not Vaccinated
+- Partially Vaccinated
+- Fully Vaccinated
+- Fully Vaccinated + Booster Dose
+
+
+l: midcovidtest
+t: radio
+o: link
+q: Have you been tested positive for COVID-19 between the time of your last session and now? 
+- Yes
+- No
+
+page: end
+
+l: jump_postest
+t: jump
+- if $midcovidtest == 2 then goto healthymessage
+
+l: severityofcovid2
+t: radio
+o: link
+q: Please select one of the following according to the severity of COVID-19 symptoms.
+- <b>Asymptomatic or Presymptomatic Infection:</b> Individuals who test positive for COVID-19 but who have no symptoms that are consistent with COVID-19.
+- <b>Mild Illness:</b> Individuals who have any of the various signs and symptoms of COVID-19 (e.g., fever, cough, sore throat, malaise (a general feeling of discomfort, illness, or uneasiness whose exact cause is difficult to identify), headache, muscle pain, nausea, vomiting, diarrhea, loss of taste and smell) but who do not have shortness of breath, dyspnea, or abnormal chest imaging.
+- <b>Moderate Illness:</b> Individuals who show evidence of lower respiratory disease during clinical assessment or imaging and who have an oxygen saturation (SpO2) ≥94% of room air at sea level.
+- <b>Severe Illness:</b> Individuals who have SpO2 <94% on room air at sea level, a ratio of arterial partial pressure of oxygen to fraction of inspired oxygen (PaO2/FiO2) <300 mm Hg, a respiratory rate >30 breaths/min, or lung infiltrates >50%.
+- <b>Critical Illness:</b> Individuals who have respiratory failure, septic shock, or multiple organ dysfunction.
+
+l: recoveryperspective
+t: radio
+o: link
+q: Do you feel fully recovered? 
+- Yes
+- No
+- Not sure
+
+l: healthymessage
+t: info
+q: <b>Note: Our questionnaire is not designed to be used as a diagnostic tool. We recommend visiting a qualified mental health professional for further exploration.</b><br><br>Your scores are as follows:<br><b>Patient Health Questionnaire (PHQ) score =</b> {$phq9score}, <br> <b>Generalized Anixety Questionnaire (GHQ) score =</b> {$gad7score},<br><b>Trait Anxiety (TA) score =</b> {$staiTscore}<br>  <br><br>PHQ score < 15, and/or GAD score < 10, and/or TA score < 14 indicate no point of immediate concern regarding mental health.<br><br>PHQ score >= 15, and/or GAD score >= 10, and/or TA score >= 14 suggest some points of concern regarding mental health. <br><br>As mentioned, our questionnaires are not designed to be used as diagnostic tools. We recommend visiting qualified mental health professionals for further exploration. You can share the brief of our research (as shared with you) with the professionals and he/she/they can guide you further. <br><br><br>You can also reach us for any further queries and research brief at (mention <b>IMWBS</b> in the mail subject): <br><br><b>vivek.pamnani@research.iiit.ac.in</b> (research student) or <b>priyanaka.srivastava@iiit.ac.in</b> (principal investigator) <br><br><br>Thank you for your invaluable time. Now just one last question is to be filled on the next page.<br><br>Take care, and keep safe and healthy.
+
+l: validate_upi
+t: textline
+o: link
+q: That's the end of the survey! Enter the validation code and your UPI address below and click continue to end the survey. :) <br> Please enter the <b>validation code</b> you received on our website. You can switch to the website browser tab to refer the code. <br><p style="color: #FF0000">Note: You will not receive the payment via UPI if you do not enter the code below. You may choose to not provide your UPI ID (and hence, forego your fee) but you are still required to enter the code.</p>
+- {require, maxchar=12, length=28, size=28} Validation Code 
+- {length=28, size=28} UPI ID          
+
+l: dummy
+t: info
+q: Thank you for your time. If you have any feedback, please mail to the following email address with 'IMWBS' in the subject: vivek.pamnani@research.iiit.ac.in

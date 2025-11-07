@@ -1,0 +1,780 @@
+## demographics
+
+l: device
+t: radio
+q: Please select the device that you are using for filling this survey.
+- Mobile
+- Tablet
+- Laptop/Desktop
+- {other,size=30} Prefer to self-describe
+
+l: englishfamiliarity
+t: range
+q: Please rate your familiarity with English on a scale of 1 to 9.
+- {min=1,max=9,left=I am not familiar with English at all,right=I am proficient in English,start=5}
+
+l: age
+t: textline
+o: require link
+q: How old are you?
+- {min=18,max=70}
+
+l: gender
+t: radio
+o: require link
+q: To which gender identity do you most identify with?
+- Man
+- Woman
+- Transgender Man
+- Transgender Woman
+- Non-Binary Gender/Gender Variant
+- Prefer not to say
+- {other,size=30} Prefer to self-describe 
+
+l: region
+t: radio
+o: require link
+q: What kind of area do you live in?
+- City
+- Sub-urban
+- Rural
+
+l: state
+t: check
+o: require link
+q: Choose one or more States/Union territories where you stayed more than <b>two weeks</b> after the onset of the second wave of COVID19 or during the peak of COVID19 in India.
+- Andhra Pradesh (AP)
+- Arunachal Pradesh (AR)
+- Assam (AS)
+- Bihar (BR)
+- Chhattisgarh (CG)
+- Goa (GA)
+- Gujarat (GJ)
+- Haryana (HR)
+- Himachal Pradesh (HP)
+- Jammu and Kashmir (JK)
+- Jharkhand (JH)
+- Karnataka (KA)
+- Kerala (KL)
+- Madhya Pradesh (MP)
+- Maharashtra (MH)
+- Manipur (MN)
+- Meghalaya (ML)
+- Mizoram (MZ)
+- Nagaland (NL)
+- Odisha (OR)
+- Punjab (PB)
+- Rajasthan (RJ
+- Sikkim (SK)
+- Tamil Nadu (TN)
+- Telangana (TS)
+- Tripura (TR)
+- Uttar Pradesh (UP)
+- Uttarakhand (UK)
+- West Bengal (WB) <br><hr><b>Union Territories</b>
+- Andaman and Nicobar Islands (AN)
+- Chandigarh (CH)
+- Dadra and Nagar Haveli (DN)
+- Daman and Diu (DD)
+- National Capital Territory of Delhi (DL)
+- Lakshadweep (LD)
+- Pondicherry (PY)
+
+l: maritalstatus
+t: radio
+o: link
+q: What is your marital status?
+- Single
+- Married, or in a domestic partnership
+- Widow/Widower 
+- Divorced
+- Separated
+
+l: employment
+t: check
+o: require 1
+q: Choose the option that best describes your employment status.
+- Working (full time)
+- Working (part-time)
+- Not working (on leave) 
+- Not working (looking for work)
+- Not working (retired)
+- Not working (other) 
+- Volunteer workers
+- Casual and temporary employees
+- Homemaker
+- Home-keeping
+- Trainees/apprentices 
+- Employee on probation 
+- Foreign Employees 
+- Contract/Subcontract workers 
+
+l: frontlineworker
+t: check
+q: Please select one or more of the following activities if you are engaged in any of the following, else click continue to proceed.
+- Doctors
+- Nurses
+- Clinical psychologists
+- Public safety and national security guards
+- Staff of local and national government
+- Supermarket vendors
+- Bakers
+- Professional cleaners
+
+l: education
+t: radio
+o: link
+q: Select the option which best describes your last/latest education status.
+- No Formal School Education
+- Vocational Education or Skill Training, like Carpentry, Mechanic skill learning <br><hr>
+- <= Level IV/V
+- Level VI - Level X 
+- Level XI - Level XII or Higher Secondary 
+- Graduation 
+- Post Graduation 
+- Diploma
+- PhD
+- Professional Courses, like MBA
+
+l: message2
+t: info
+q: The following questions are related to your family member. Please read the questions carefully and choose the most appropriate description or option.
+
+l: mentalhealthfamily
+t: radio
+o: link
+q: Have any of your family members or relatives been diagnosed with a mental illness or psychological health issues (e.g., anxiety or stress)?
+- Yes
+- No
+
+l: jump1
+t: jump
+- if $mentalhealthfamily == 2 then goto message1
+
+l: mentalhealthclosedrelation
+t: radio
+o: require link
+q: How are you related to the family member or relative who has been diagnosed with mental illness? If you had more than one family member affected due to mental illness, please select the option that describes the <b>closest relationship.</b>
+- Sibling
+- Cousin
+- Parent
+- Grand Parent
+- Uncle
+- Aunt
+- Partner
+- Spouse
+- {other,size=30} Prefer to self-describe
+
+
+l: message1
+t: info
+q: The following questions are regarding your health conditions. Please read the questions carefully and choose the most appropriate description or option. 
+
+l: psychologicalhelpbeforepandemic
+t: radio
+o: require link
+q: Have you ever sought psychological help from professionals like therapists or psychiatrists before the pandemic, i.e. January 2020?
+- Yes
+- No
+
+l: jump2
+t: jump
+- if $psychologicalhelpbeforepandemic == 2 then goto mentalhealth4
+
+
+l: mentalhealthpersonaldiagnosis
+t: check
+o: link
+q: Did you have any of the following conditions? If known, please select one or more of the options else click continue.
+- Depression
+- Mania/Bipolar disorder
+- Psychotic disorders (including schizophrenia)
+- Anxiety disorder
+- Posttraumatic stress disorder
+- Eating disorder
+- Compulsive disorder (OCD)
+- Substance abuse or Addiction disorder
+- Attention disorder (ADD or ADHD)
+- Somatoform disorder
+- Personality disorder
+- Autism Spectrum Disorder (including Asperger's Syndrome)
+- Cognitive disorder/dementia
+- {other,size=30} Please specify if there are any other issues
+
+l: mentalhealthpersonaltreatment
+t: check
+o: link
+q: If you have consulted the professional/s, please choose the type of mental health treatment(s) you used. You can choose multiple options if required.
+- Psychotherapy/counselling
+- Psychiatric medication
+- Hospitalization
+- {other,size=30} Prefer to self-describe
+
+
+l: mentalhealthinformation
+t: info
+q: Now, we will present the questions inquiring about your current health status. Please read the questions carefully and choose the option that best describes your situation or condition.
+
+l: mentalhealth4
+t: radio
+o: require
+q: Did you seek mental health treatment/help from mental health professionals currently?
+- Yes
+- No
+
+l: mentalhealthxyz
+t: jump
+- if $mentalhealth4 == 2 then goto physhealth
+
+l: mentalhealth5
+t: radio
+o: require
+q: Are you currently taking any psychiatric medicine?
+- Yes
+- No
+
+l: mentalhealth6
+t: check
+q: If you are currently consulting any psychotherapist/counsellor/psychiatrist, how often do you meet them?
+- SOS - emergency/need basis
+- Once a month
+- Twice a month
+- Almost every week/Quite Frequently 
+- Once in 2 months 
+- Once in 3 months
+- Once in 5 months 
+- Once in 6 months
+
+l: physhealth
+t: check
+o: link
+q: Do you have any health issues related to the following conditions? You can select more than one option, else click continue to proceed.
+- Aged 60 or older
+- Asthma
+- Cancer during past 5 years/Acute cancer
+- Chronic heart disease/heart disease
+- Chronic kidney disease/kidney disease
+- Chronic liver disease/liver disease
+- Chronic respiratory diseases/lung diseases
+- Diabetes
+- Disorder(s) involving immune systems
+- Encephalitis
+- Endocrine Conditions (thyroid, PCOD etc.) 
+- Hypertension
+- Neoplasms
+- Nicotine Dependence
+- Organ transplant
+- Pregnant
+- Rheumatoid arthritis
+- Seriously overweight as per the medical diagnosis
+- Stroke
+- Substance use disorder
+- Weakened immune system
+- {other,size=30} Please specify if there are any other issues
+
+
+#### ----- STAI, PHQ, GAD, ...
+
+scale: frequency4
+- {score=0} Never TRUE
+- {score=1} Rarely TRUE
+- {score=2} Occasionally TRUE
+- {score=3} Often TRUE
+- {score=4} Very Often TRUE
+- {score=5} Always TRUE 
+
+scale: frequency
+- {score=0} Not at all
+- {score=1} several days
+- {score=2} more than half the days
+- {score=3} nearly every day
+
+scale: staifreq
+- {score=0} not at all
+- {score=1} somewhat
+- {score=2} moderately so
+- {score=3} very much so
+
+scale: staifreq2
+- {score=0} almost never
+- {score=1} sometimes
+- {score=2} often
+- {score=3} almost always
+
+random: begin
+
+l: staitinformation
+t: info
+q: Thank you for your response to the survey now. We will present a few items that will ask you how you feel about a particular situation. Please read the statements carefully and choose the response that best resembles or describes the same.
+
+l: stait5
+t: scale staifreq2
+o: link width 50%
+q: Please read each statement carefully and choose the most appropriate option that indicates <b>HOW YOU GENERALLY FEEL</b>. There are no right or wrong responses. Do not spend too much time on any statement and choose the response that resembles or describes <b>how you generally feel.</b>
+- I feel that difficulties are piling up so that I cannot overcome them.
+- I worry too much over something that really doesn't matter.
+- Some unimportant thoughts run through my mind and bother me.
+- I take disappointments so keenly that I can't put them out of my mind.
+- I get in a state of tension or turmoil as I think over my recent concerns and interests.
+
+l: stais5
+t: scale staifreq
+o: link width 50%
+q: Please read each statement carefully and choose the most appropriate option that indicates <b>HOW YOU FEEL RIGHT NOW</b>‚ that is‚ at the moment.
+- I feel upset
+- I feel frightened
+- I feel nervous
+- I am jittery
+- I feel confused
+
+l: last2weeksgroup
+t: info
+q: Thank you for your response to the survey now. Next, we will present a few items that ask you to share your experience/feeling from the <b>last two weeks</b>. Please read the statements carefully, and rate each item separately in your mind from the others. Make your responses as true <b>FOR YOU</b> as you can.<br><br> Please keep in mind that there is no right or wrong response to any statements. Do not spend too much time on any of the statements. Please read the statements carefully and choose the response that resembles your feeling over the last two weeks.
+
+l: gad
+t: scale frequency
+o: link width 50%
+q: Please read the statements carefully, and rate each item separately in your mind from the others. <br><br><b>In the last two weeks,</b>
+- I have been feeling nervous, anxious or on edge.
+- I have not been able to stop or control worrying.
+- I have been worrying too much about different things.
+- I have been having trouble relaxing.
+- I have been so restless that it is hard to sit still.
+- I have been becoming easily annoyed or irritable.
+- I have been feeling afraid as if something awful might happen.
+
+# add information about~ COVID?
+l: phq
+t: scale frequency
+o: link width 50%
+q: Please read the statements carefully, and rate each item separately in your mind from the others. <br><br><b>In the last two weeks,</b>
+- I have been showing little interest or pleasure in doing things.
+- I have been feeling down, depressed, or hopeless.
+- I have been having trouble falling or staying asleep or sleeping too much.
+- I have been feeling tired or having little energy.
+- I have had poor appetite or overeating.
+- I have been feeling bad about myself - or that I am a failure or have let myself or my family down.
+- I have been having trouble concentrating on things, such as reading the newspaper or watching television.
+- I have been moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual.
+- I have been having thoughts that I would be better off dead or of hurting myself in some way.
+
+scale: frequency2
+- {score=0} never
+- {score=1} almost never
+- {score=2} sometimes
+- {score=3} fairly often
+- {score=4} very often
+
+# remove the last two weeks to above
+# remove mpfi
+
+l: mpfi24
+t: scale frequency4
+o: link width 50%
+q: Please read the statements carefully, and rate each item separately in your mind from the others. <br><br><b>In the last two weeks,</b>
+- I was receptive to observing unpleasant thoughts and feelings without interfering with them.
+- I tried to make peace with my negative thoughts and feelings rather than resist them.
+- I was attentive and aware of my emotions.
+- I was in tune with my thoughts and feelings from moment to moment.
+- Even when I felt hurt or upset, I tried to maintain a broader perspective. 
+- I carried myself through tough moments by seeing my life from a larger viewpoint.
+- I was able to let negative feelings come and go without getting caught up in them.
+- When I was upset, I was able to let those negative feelings pass through me without clinging to them.
+- I was very in touch with what is important to me and my life.
+- I stuck to my deeper priorities in life.
+- Even when I stumbled in my efforts, I didn't quit working toward what is important.
+- Even when times got tough, I was still able to take steps toward what I value in life
+
+l: inflexibility
+t: scale frequency4
+o: link width 50%
+q: Please read the statements carefully, and rate each item separately in your mind from the others. <br><br><b>In the last two weeks,</b>
+- When I had a bad memory, I tried to distract myself to make it go away.
+- I tried to distract myself when I felt unpleasant emotions.
+- I did most things on "automatic" with little awareness of what I was doing.
+- I did most things mindlessly without paying much attention.
+- I thought some of my emotions were bad or inappropriate and I shouldn't feel them.
+- I criticized myself for having irrational or inappropriate emotions.
+- Negative thoughts and feelings tended to stick with me for a long time.
+- Distressing thoughts tended to spin around in my mind like a broken record.
+- My priorities and values often fell by the wayside in my day to day life.
+- When life got hectic, I often lost touch with the things I value.
+- Negative feelings often trapped me in inaction.
+- Negative feelings easily stalled out my plans.
+
+
+l: pss
+t: scale frequency2
+o: link width 50%<b>
+q: Please read each statement carefully and then choose one option that presents your feelings over <b>the last month.</b> Choose the response that <b>resembles <i>how often</i> you felt or thought a certain way <br><br>in the last month.</b>
+- How often have you been upset because of something that happened unexpectedly?
+- How often have you felt that you were unable to control the important things in your life?
+- How often have you felt nervous and "stressed"?
+- {reverse} How often have you dealt successfully with irritating life hassles?
+- {reverse} How often have you felt that you were effectively coping with important changes that were occurring in your life?
+- {reverse} How often have you felt confident about your ability to handle your personal problems?
+
+l: pss2ndhalf
+t: scale frequency2
+o: link width 50%
+q: Please choose the response that <b>resembles <i>how often</i> you felt or thought a certain way <br><br>in the last month.</b>
+- {reverse} How often have you felt that things were going your way?
+- How often have you found that you could not cope with all the things that you had to do?
+- {reverse} How often have you been able to control irritations in your life?
+- {reverse} How often have you felt that you were on top of things?
+- How often have you been angered because of things that happened that were outside of your control?
+- How often have you found yourself thinking about things that you have to accomplish?
+- {reverse} How often have you been able to control the way you spend your time?
+- How often have you felt difficulties were piling up so high that you could not overcome them?
+
+## check for brief cope some different frequency3 scale
+scale: frequency3
+- {score=1} I haven't been doing this at all
+- {score=2} a little bit
+- {score=3} a medium amount
+- {score=4} I've been doing this a lot
+
+l: briefcopeinfo
+t: info
+q: Thanks for responding to the survey till now. Next, we will be present a few items that inquire about stress in your life, specifically any problems associated with your overall health in the past several months.<br><br>If you have not had any health problems in the last twelve months, then rate the items based on how you have been coping with any form of stress in your life across the past several months.<br><br> We use multiple methods to deal with problems. Different people deal with things differently. Here we are interested in learning how you've tried to deal with things in the past. <br><br>Each item says something about a particular way of coping. We want to know to what extent you've been doing what the item says. How much or how frequently.<br><br>Please read the statements carefully, and rate each item separately in your mind from the others. Make your answers as true <b>FOR YOU</b> as you can. 
+
+l: briefcope
+t: scale frequency3
+o: link width 50%
+q: The following items inquire about how you deal with things or manage things in difficult times. Read each item carefully and choose the appropriate response that resembles your approach. Your answers should be as true <b>FOR YOU</b> as possible.
+- I've been turning to work or other activities to take my mind off things.
+- I've been concentrating my efforts on doing something about the situation I'm in.
+- I've been saying to myself, "this isn't real".
+- I've been using alcohol or other drugs to make myself feel better.
+- I've been getting emotional support from others.
+- I've been giving up trying to deal with it.
+- I've been taking action to try to make the situation better.
+- I've been refusing to believe that it has happened.
+- I've been saying things to let my unpleasant feelings escape.
+- I've been getting help and advice from other people.
+- I've been using alcohol or other drugs to help me get through it.
+- I've been trying to see it in a different light to make it seem more positive.
+- I've been criticizing myself.
+- I've been trying to come up with a strategy about what to do.
+
+l: briefcope2
+t: scale frequency3
+o: link width 50%
+q: The following items inquire about how you <b>deal with things or manage things under challenging times</b>. Read each item carefully and choose the appropriate response that resembles your approach. Your answers should be as true <b>FOR YOU</b> as possible.
+- I've been getting comfort and understanding from someone.
+- I've been giving up the attempt to cope.
+- I've been looking for something good in what is happening.
+- I've been making jokes about it.
+- I've been doing something to think about it less, such as going to movies, watching TV, reading, daydreaming, sleeping, or shopping.
+- I've been accepting the reality of the fact it has happened.
+- I've been accepting expressing my negative feelings.
+- I've been trying to find comfort in my religion or spiritual beliefs.
+- I've been trying to get advice or help from other people about what to do.
+- I've been learning to live with it.
+- I've been thinking hard about what steps to take.
+- I've been blaming myself for things that happened.
+- I've been praying or meditating.
+- I've been making fun of the situation.
+
+random: end
+
+l:
+t: info
+q: Thanks for sharing your responses; now we are in the last phase of the study. Here we will ask you some covid pandemic related questions. We request you to read the questions carefully and register your response kindly.
+
+### ---- Living conditions
+
+l: covidvaccinestatus
+t: radio
+o: require link
+q: Please select one option that indicates your current COVID19 vaccination status.
+- Not Vaccinated
+- Partially Vaccinated
+- Fully Vaccinated
+- Fully Vaccinated + Booster Dose
+
+l: numberofpeople
+t: textline
+o: require link
+q: How many people stay with you in your household/hostel room (<b>excluding</b> you)? Type <b>0 if you are living alone</b>.
+- {min=0,max=50}
+
+# revisit this after covid variables
+l: physicalspace
+t: range
+o: link
+q: How satisfied are you with the <b>personal physical space</b>, considering the number of rooms at your place relative to the number of people?<br>
+<b>Note: While answering questions that include a slider like below, you need to move the slider to choose a number even if you want to select the default option</b>.
+- {min=1,max=7,left=Extremely dissatisfied,right=Extremely satisfied,start=4}
+
+l: mentalspace
+t: range
+o: link
+q: How satisfied are you with the <b>personal space</b> considering your mental wellbeing (in the context of your relationship whosoever you were staying with during the pandemic)?
+- {min=1,max=7,left=Not at all,right=Very Much,start=4}
+
+l: domesticviolence
+t: radio
+o: link
+q: How often did you experience domestic violence during the time of the pandemic in last the 6 months?
+- Never
+- Rarely
+- Sometimes
+- Often
+
+### ----
+
+# check this
+l: societyprevelance
+t: range
+o: link require
+q: Rate the current prevalence of COVID-19 in your colony/community.
+- {min=1,max=7,left=Not at all,right=Very High,start=4}
+
+l: societytalk
+t: range
+o: link require
+q: How often did you and the people around you talk about and seek information regarding COVID-19, like severity and contagiousness of the disease, number of cases, number of deaths etc. during the pandemic in the last 6 months.
+- {min=1,max=9,left=Not at all,right=Very Often,start=5}
+
+###
+
+l: worrycatching
+t: range
+o: require link
+q: How worried/afraid have you been about you or your family catching the virus during the pandemic in the last 6 months?
+- {min=1,max=9,left=Not at all,right=A lot,start=5}
+
+l: effectofcovidonpersonal
+t: range
+o: link require
+q: How often have you been worried about the effect of covid on your life (academic goals, relationships, finances etc.) in the last 6 months?
+- {min=1,max=9,left=Not at all,right=Very Often,start=5}
+
+
+####
+
+l: outdoors
+t: range
+o: link require
+q: How often have you been outdoors for leisure like malls, gyms, restaurants etc., during the pandemic time, in the last 6 months?
+- {min=1,max=9,left=Not at all,right=Very Often,start=5}
+
+l: socialisolation
+t: range
+o: link require
+q: How often did you follow the guidelines of social isolation (avoid touching while greeting, canceling family outings and trips to other cities) during the pandemic in the last 6 months?
+- {min=1,max=9,left=Not at all,right=Very Often,start=5}
+
+l: preventivemeasures
+t: range
+o: link require
+q: How often did you follow the covid preventive behaviors at home and outdoors (e.g. washing hands, wearing a mask) during the pandemic in the last 6 months?
+- {min=1,max=9,left=Not at all,right=Very Often,start=5}
+
+l: perceive
+t: range
+q: How often did you feel isolated from your friends and loved ones during the pandemic in the last 6 months?
+- {min=1,max=9,left=Not at all,right=Very Often,start=5}
+
+#### --- unhealthy behaviours
+
+scale: changes
+- {score=0} Decreased greatly
+- {score=1} Decreased slightly
+- {score=2} Stayed the same
+- {score=3} Increased slightly
+- {score=4} Increased greatly
+
+# applicable, for alcohol
+
+l: memoriesofcovoid
+t: range
+o: require link
+q: How often have you had powerful images or memories coming to mind in which you felt the experience of the COVID-19 pandemic is happening again in the here and now during the pandemic in the last 6 months?
+- {min=1,max=9,left=not at all,right=nearly every day,start=5}
+
+### —- Paranoia
+
+scale: paranoiascale
+- {score=0} Not at all
+- {score=1} 
+- {score=2} 
+- {score=3} 
+- {score=4} Very Much
+
+# revisit paranoia
+
+
+l: bogusques3
+t: radio
+q: Starting counting with Monday, what is the third day of the week?
+- Seven
+- Saturday
+- Wednesday
+- Excellent
+- Not sure
+
+## ----
+
+l: financial
+t: range
+o: link require
+q: Was your family financially affected by the pandemic in the last 6 months?
+- {min=1,max=9,left=not at all,right=very much,start=5}
+
+l: income
+t: radio
+o: link
+q: Which of the following best describes the current <b>total annual income</b> of your family/household:  
+- < Rs. 50,000/-
+- Rs. 50, 000/ - 1 Lakh per annum (LPA)
+- 1 - 2 LPA
+- 2 - 3 LPA
+- 3 - 4 LPA
+- 4 - 5 LPA
+- 5 - 6 LPA
+- 6 - 7 LPA
+- 7 - 8 LPA
+- 8 - 9 LPA
+- 9 - 10 LPA
+- 10 - 12 LPA
+- 12 - 14 LPA
+- 14 - 16 LPA
+- > 16 LPA
+- Not Preferred to say
+- Not Applicable
+
+#### --- Personal Impact
+
+l: covidtest
+t: radio
+o: link
+q: Have you ever been tested positive for COVID-19?
+- Yes
+- No/don't know/awaiting results
+
+l: covidsuspect
+t: radio
+o: link
+q: Have you had or suspect you have had symptoms of COVID-19?
+- Yes
+- No
+
+l: covidinfectionmonth
+t: textline
+q: When did you experience covid infection or symptoms? If more than once, mention 2-3 dates (year and month) e.g. 2020 January as 2020/01).
+- [YYYY/MM] 
+- [YYYY/MM] 
+- [YYYY/MM] 
+
+l: jump199
+t: jump
+- if $covidsuspect == 2 then goto closedonepatient
+
+l: severityofcovid2
+t: radio
+o: link
+q: Please select one of the following according to the severity of COVID19 symptoms.
+- <b>Asymptomatic or Presymptomatic Infection:</b> No symptoms that are consistent with COVID-19.
+- <b>Mild Illness:</b> Individuals who have any of the various signs and symptoms of COVID-19 (e.g., fever, cough, sore throat, headache, muscle pain, nausea, vomiting, diarrhoea, loss of taste and smell, or malaise i.e. a general feeling of discomfort, illness, or uneasiness whose exact cause is difficult to identify). But who do not have shortness of breath, dyspnea, or abnormal chest imaging.
+- <b>Moderate Illness:</b> Individuals who show evidence of lower respiratory disease during clinical assessment or imaging and who have an oxygen saturation (SpO2) ≥94% of room air at sea level.
+- <b>Severe Illness:</b> Individuals who have SpO2 <94% on room air at sea level, a ratio of arterial partial pressure of oxygen to fraction of inspired oxygen (PaO2/FiO2) <300 mm Hg, a respiratory rate >30 breaths/min, or lung infiltrates >50%.
+- <b>Critical Illness:</b> Individuals who have respiratory failure, septic shock, or multiple organ dysfunction.
+
+l: severityofcovidmedication
+t: check
+o: link
+q: Please select the appropriate medical course of action(s) that you have experienced. Select one or more of the following.
+- Home Quarantine/Isolation
+- Home Stay with Medical Care/Support
+- Hospitalization (General Ward/Special Ward)
+- Hospitalization with Intensive Care Unit (ICU)/Intensive Treatment Unit (ITU)/Critical Care Unit (CCU)/Intensive Coronary Care Unit (ICCU)<br><hr><b>Mechanical Support:</b>
+- Continuous Oxygen supplement
+- Oxygen Support but no-continuous requirement
+- Ventilator support/Invasive mechanical ventilator support
+- High-flow nasal support
+
+l: vaccinejump
+t: jump
+- if $covidvaccinestatus == 1 then goto recoveryperspective
+
+l: vaccinecovidsequence
+t: check
+q: When did you experience the COVID19 symptoms? Please select the option and enter the number of times for each.
+- Before vaccination
+- After partial vaccination
+- After full vaccination
+
+l: recoveryperspective
+t: radio
+o: link
+q: Do you feel fully recovered? 
+- Yes
+- No
+- Not sure
+
+l: durationoftreatment
+t: radio
+o: link
+q: Please select the closest duration of post-COVID symptoms (fever, dry cough, breathing problems, sore throat, loss of smell/taste, headaches or diarrhoea) you experienced since the infection onset.
+- I am still experiencing post-COVID symptoms<br><hr>
+- less than 1 week
+- 1-2 weeks
+- 3-4 Weeks
+- almost 2 months
+- almost 3 months
+- almost 4 months
+- almost 5 months
+- almost 6 months
+- more than 6 months
+
+### --- delirium
+
+l: delirium
+t: scale frequency
+o: link
+q: How often did you experience any of the following symptoms after COVID19 infection?
+- I had strange experiences that I couldn't explain.
+- I did hear/see things that others cannot.
+- I used to get afraid of anything or anyone.
+- I did feel like people were talking about me.
+- I did feel like people were bothering/harming me.
+- I was easily distracted by my surroundings
+- I had vivid and frightening dreams during the night.
+- I had unusual fatigue after exertion.
+- Fatigue interfered with my work, family, or social life.
+
+l: closedonepatient
+t: radio
+o: link
+q: Has <b>any of your close ones</b> got infected due to covid? If yes, select one of the following according to the severity of COVID19 symptoms (<b>in case of more than one closed one infected, choose the most severe treatment</b>)
+- Not applicable<br><hr>
+- <b>Asymptomatic or Presymptomatic Infection:</b> No symptoms that are consistent with COVID-19.
+- <b>Mild Illness:</b> Individuals who have any of the various signs and symptoms of COVID-19 (e.g., fever, cough, sore throat, headache, muscle pain, nausea, vomiting, diarrhea, loss of taste and smell) or malaise i.e. a general feeling of discomfort, illness, or uneasiness whose exact cause is difficult to identify. But who do not have shortness of breath, dyspnea, or abnormal chest imaging.
+- <b>Moderate Illness:</b> Individuals who show evidence of lower respiratory disease during clinical assessment or imaging and who have an oxygen saturation (SpO2) ≥94% of room air at sea level.
+- <b>Severe Illness:</b> Individuals who have SpO2 <94% on room air at sea level, a ratio of arterial partial pressure of oxygen to fraction of inspired oxygen (PaO2/FiO2) <300 mm Hg, a respiratory rate >30 breaths/min, or lung infiltrates >50%.
+- <b>Critical Illness:</b> Individuals who have respiratory failure, septic shock, or multiple organ dysfunction.
+
+### final section
+
+l: upi
+t: textline
+q: Please provide a UPI ID to transfer Rs 100/- for incentive and click continue to learn your scores.<br><br>NOTE: In case you do not wish to provide UPI ID you can click continue to move forward. Thanks!
+- 
+
+l: phqscore
+t: set
+- sum $phq
+
+l: gadscore
+t: set
+- sum $gad
+
+l: healthymessage
+t: info
+q: <b>Note: Our questionnaire is not designed to be used as a diagnostic tool. We recommend visiting a qualified mental health professional for further exploration.</b><br><br><b>Your Patient Health Questionnaire (PHQ) score =</b> {$phqscore}, and <b>Generalized Anixety Questionnaire (GHQ) score =</b> {$gadscore}.<br><br>PHQ score < 15, and/or GAD score < 10 indicate no point of immediate concern regarding mental health.<br><br>PHQ score >= 15, and /or GAD score >= 10 suggest some points of concern regarding mental health. <br><br>As mentioned, our questionnaires are not designed to be used as diagnostic tools. We recommend visiting qualified mental health professionals for further exploration. You can share the brief of our research (as shared with you) with the professionals and he/she/they can guide you further. <br><br><br>You can also reach us for any further queries and research brief at (mention <b>IIITH Well Being Research</b> in the mail subject): <br><br><b>priyanaka.srivastava@iiit.ac.in</b><br><br><br>Thank you for your invaluable time. <br><br>Take care, and keep safe and healthy.
+
+l: endmessage
+t: info
+q: That's the end of the survey, thanks for participating!

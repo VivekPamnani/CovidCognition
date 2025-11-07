@@ -1,0 +1,696 @@
+
+This is a report for the analysis of the COVID-19 data.
+The report is for several classes of models (or groups of models) and for each class, the report contains the following:
+1. The class name.
+2. The description of the class.
+3. The reference labels for each categorical predictor.
+4. The value counts (i.e., number of participants) for each category of each categorical predictor.
+5. The "nuisance" models (i.e., the models with the nuisance variables) and their inferences.
+6. The "real" models (i.e., after filtering out the nuisance variables) and their inferences.
+
+Each model is represented by the following:
+1. The formula with the format: response (the DV) ~ predictors (the IVs).
+2. The inferences for the predictors.
+    The inferences are printed only if the p-value is less than 0.09.
+    Inferences with p-value in the range (0.05, 0.09] are printed without asterisk.
+    The inferences with p-value in the range (0.01, 0.05] are printed with an asterisk (\*).
+    The inferences with p-value in the range (0, 0.01] are printed with two asterisks  (\*\*).
+    For categorical predictors:
+        The inferences are printed in the following format if the predictor is categorical:
+            predictor[T.category] (c = coefficient, p = p-value)
+        A positive coefficient means that the mentioned category did better than the reference category (mentioned in the class header) for the predictor. It is the effect size.
+    For continuous predictors:
+        The inferences are printed in the following format if the predictor is continuous:
+            predictor (c = coefficient, p = p-value)
+        A positive coefficient means that the predictor is positively correlated with the response. It is the effect size.
+    For continuous predictors:
+    
+We have two additional DVs: 'CognitiveCompositeScore' and 'MentalCompositeScore'.
+The loadings are correlations between the composite scores and the comprising variables.
+A positive loading means that the variable is positively correlated with the composite score.
+A negative loading means that the variable is negatively correlated with the composite score.
+
+The 'CognitiveCompositeScore' has the following loadings:
+    STROOP_rAEI_RT: -0.106282806808962
+    ZEROBACK_dPrime: -0.3859082602977465
+    ONEBACK_dPrime: -0.6009586733600185
+    TWOBACK_dPrime: -0.6173504684089524
+    MST_LDI: -0.3122592699655033
+The 'MentalCompositeScore' has the following loadings:
+    PHQ9_New: 0.5503065449525071
+    GAD_New: 0.5516150060508442
+    panas_pa_score: -0.2966161162452166
+    panas_na_score: 0.5521797454321972
+
+
+
+--------------------------------------------------
+Class name: over_1_year
+Description: 
+    This set of models compares the data of participants who have been infected with COVID-19 over a year ago to those who have not.
+
+Reference labels: {'covid_grp': 'none', 'gender': 'female', 'region': 'rural', 'education_upd': 1, 'mentalhealthseekinghelp': '', 'comorbidity_sum': '', 'vaccinecovidsequenceupd': 0, 'netinfectioncount': 0}
+
+Value counts (n = 173):
+-----
+covid_grp:
+-----
+ Value     Proportion               Count 
+ mild      ===================      68    
+ none      =======================  82    
+ mdrtplus  ======                   23    
+-----
+gender:
+-----
+ Value   Proportion                    Count 
+ male    ============================  99    
+ female  =====================         74    
+-----
+region:
+-----
+ Value     Proportion                            Count 
+ suburban  ========                              31    
+ city      ====================================  125   
+ rural     ====                                  17    
+-----
+education_upd:
+-----
+ Value  Proportion                                     Count 
+ 2      =============================================  159   
+ 1      ====                                           14    
+-----
+mentalhealthseekinghelp:
+-----
+ Value  Proportion                                          Count 
+ 2      ==================================================  173   
+-----
+comorbidity_sum:
+-----
+ Value  Proportion                 Count 
+ 1      ======================     78    
+ 0      =========================  88    
+ 2      =                          6     
+ 4                                 1     
+-----
+vaccinecovidsequenceupd:
+-----
+ Value  Proportion                  Count 
+ 0      ================            57    
+ 1      ======                      23    
+ 2      ==========================  93    
+-----
+netinfectioncount:
+-----
+ Value  Proportion               Count 
+ 2      ================         57    
+ 0      =======================  82    
+ 3      ==                       10    
+ 1      ======                   24    
+-----
+Age:
+-----
+ Value      Proportion            Count 
+ (31, 100]  ====================  71    
+ (24, 31]   =============         47    
+ (17, 24]   ===============       55    
+--------------------------------------------------
+Real models:
+	-----
+	ZEROBACK_dPrime ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -0.02, p = 0.93, 95% CI = [-0.41, 0.37])
+		covid_grp[T.mdrtplus] (c = -0.38, p = 0.2, 95% CI = [-0.96, 0.21])
+		has_comorbidities[T.1] (c = -0.1, p = 0.61, 95% CI = [-0.47, 0.28])
+		employment_status[T.Working] (c = -0.52, p = 0.04, 95% CI = [-1.0, -0.04])*
+	-----
+	ZEROBACK_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 6.54, p = 0.69, 95% CI = [-25.08, 38.17])
+		covid_grp[T.mdrtplus] (c = 83.26, p = 0.0, 95% CI = [35.76, 130.76])**
+		has_comorbidities[T.1] (c = 15.09, p = 0.33, 95% CI = [-15.31, 45.5])
+		employment_status[T.Working] (c = -11.13, p = 0.58, 95% CI = [-50.46, 28.2])
+	-----
+	ONEBACK_dPrime ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -0.14, p = 0.65, 95% CI = [-0.74, 0.46])
+		covid_grp[T.mdrtplus] (c = -1.15, p = 0.01, 95% CI = [-2.03, -0.27])**
+		has_comorbidities[T.1] (c = -0.63, p = 0.03, 95% CI = [-1.2, -0.06])*
+		employment_status[T.Working] (c = -0.53, p = 0.16, 95% CI = [-1.27, 0.21])
+	-----
+	ONEBACK_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -31.48, p = 0.29, 95% CI = [-89.31, 26.34])
+		covid_grp[T.mdrtplus] (c = 73.37, p = 0.09, 95% CI = [-11.85, 158.6])
+		has_comorbidities[T.1] (c = 38.69, p = 0.17, 95% CI = [-16.66, 94.04])
+		employment_status[T.Working] (c = 31.03, p = 0.4, 95% CI = [-40.83, 102.89])
+	-----
+	TWOBACK_dPrime ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -0.02, p = 0.94, 95% CI = [-0.51, 0.48])
+		covid_grp[T.mdrtplus] (c = -1.17, p = 0.0, 95% CI = [-1.9, -0.45])**
+		has_comorbidities[T.1] (c = -0.67, p = 0.01, 95% CI = [-1.15, -0.2])**
+		employment_status[T.Working] (c = -0.72, p = 0.02, 95% CI = [-1.33, -0.12])*
+	-----
+	TWOBACK_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 9.69, p = 0.76, 95% CI = [-52.48, 71.87])
+		covid_grp[T.mdrtplus] (c = -20.91, p = 0.65, 95% CI = [-112.0, 70.18])
+		has_comorbidities[T.1] (c = 14.6, p = 0.63, 95% CI = [-44.6, 73.8])
+		employment_status[T.Working] (c = 25.34, p = 0.52, 95% CI = [-51.42, 102.09])
+	-----
+	STROOP_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -36.81, p = 0.13, 95% CI = [-84.53, 10.9])
+		covid_grp[T.mdrtplus] (c = 17.92, p = 0.61, 95% CI = [-51.33, 87.18])
+		has_comorbidities[T.1] (c = 66.47, p = 0.0, 95% CI = [20.74, 112.2])**
+		employment_status[T.Working] (c = 14.8, p = 0.62, 95% CI = [-43.99, 73.58])
+	-----
+	STROOP_rAEI_RT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -2.41, p = 0.17, 95% CI = [-5.83, 1.01])
+		covid_grp[T.mdrtplus] (c = -2.49, p = 0.33, 95% CI = [-7.45, 2.47])
+		has_comorbidities[T.1] (c = -1.67, p = 0.32, 95% CI = [-4.94, 1.61])
+		employment_status[T.Working] (c = -1.23, p = 0.57, 95% CI = [-5.44, 2.98])
+	-----
+	MST_LDI ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 0.02, p = 0.67, 95% CI = [-0.06, 0.09])
+		covid_grp[T.mdrtplus] (c = -0.05, p = 0.36, 95% CI = [-0.16, 0.06])
+		has_comorbidities[T.1] (c = -0.07, p = 0.07, 95% CI = [-0.14, 0.01])
+		employment_status[T.Working] (c = -0.07, p = 0.15, 95% CI = [-0.15, 0.02])
+	-----
+	MST_testing_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 16.42, p = 0.49, 95% CI = [-29.88, 62.72])
+		covid_grp[T.mdrtplus] (c = -0.36, p = 0.99, 95% CI = [-68.71, 68.0])
+		has_comorbidities[T.1] (c = -11.81, p = 0.61, 95% CI = [-56.94, 33.33])
+		employment_status[T.Working] (c = -41.46, p = 0.15, 95% CI = [-98.6, 15.69])
+	-----
+	CognitiveCompositeScore ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 0.11, p = 0.64, 95% CI = [-0.36, 0.58])
+		covid_grp[T.mdrtplus] (c = 1.24, p = 0.0, 95% CI = [0.53, 1.95])**
+		has_comorbidities[T.1] (c = 0.66, p = 0.0, 95% CI = [0.21, 1.12])**
+		employment_status[T.Working] (c = 0.68, p = 0.02, 95% CI = [0.1, 1.25])*
+	-----
+	MentalCompositeScore ~ covid_grp + gender + region + employment_status + age + education_upd + has_comorbidities
+		covid_grp[T.mild] (c = -0.07, p = 0.78, 95% CI = [-0.56, 0.42])
+		covid_grp[T.mdrtplus] (c = 0.16, p = 0.65, 95% CI = [-0.54, 0.87])
+		employment_status[T.Working] (c = -0.01, p = 0.97, 95% CI = [-0.62, 0.6])
+		has_comorbidities[T.1] (c = 0.0, p = 1.0, 95% CI = [-0.47, 0.47])
+
+
+
+--------------------------------------------------
+Class name: overall
+Description: 
+    This set of models compares the data of participants who have been infected with COVID-19 to those who have not.
+
+Reference labels: {'covid_grp': 'none', 'gender': 'female', 'region': 'rural', 'education_upd': 1, 'mentalhealthseekinghelp': '', 'comorbidity_sum': '', 'vaccinecovidsequenceupd': 0, 'netinfectioncount': 0}
+
+Value counts (n = 190):
+-----
+covid_grp:
+-----
+ Value     Proportion              Count 
+ mild      ======================  85    
+ none      =====================   82    
+ mdrtplus  ======                  23    
+-----
+gender:
+-----
+ Value   Proportion                     Count 
+ male    =============================  112   
+ female  ====================           78    
+-----
+region:
+-----
+ Value     Proportion                            Count 
+ suburban  ========                              33    
+ city      ====================================  139   
+ rural     ====                                  18    
+-----
+education_upd:
+-----
+ Value  Proportion                                     Count 
+ 2      =============================================  173   
+ 1      ====                                           17    
+-----
+mentalhealthseekinghelp:
+-----
+ Value  Proportion                                          Count 
+ 2      ==================================================  190   
+-----
+comorbidity_sum:
+-----
+ Value  Proportion                  Count 
+ 1      =====================       83    
+ 0      ==========================  100   
+ 2      =                           6     
+ 4                                  1     
+-----
+vaccinecovidsequenceupd:
+-----
+ Value  Proportion                   Count 
+ 0      ================             61    
+ 1      ======                       24    
+ 2      ===========================  105   
+-----
+netinfectioncount:
+-----
+ Value  Proportion              Count 
+ 2      ===============         59    
+ 0      ======================  84    
+ 3      ==                      11    
+ 1      =========               36    
+-----
+Age:
+-----
+ Value      Proportion            Count 
+ (31, 100]  ====================  76    
+ (24, 31]   =============         51    
+ (17, 24]   ================      63    
+--------------------------------------------------
+Real models:
+	-----
+	ZEROBACK_dPrime ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 0.04, p = 0.81, 95% CI = [-0.31, 0.4])
+		covid_grp[T.mdrtplus] (c = -0.36, p = 0.22, 95% CI = [-0.93, 0.21])
+		has_comorbidities[T.1] (c = -0.13, p = 0.45, 95% CI = [-0.48, 0.21])
+		employment_status[T.Working] (c = -0.63, p = 0.0, 95% CI = [-1.06, -0.2])**
+	-----
+	ZEROBACK_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 2.05, p = 0.89, 95% CI = [-26.48, 30.57])
+		covid_grp[T.mdrtplus] (c = 79.84, p = 0.0, 95% CI = [34.16, 125.53])**
+		has_comorbidities[T.1] (c = 14.25, p = 0.32, 95% CI = [-13.66, 42.15])
+		employment_status[T.Working] (c = -0.73, p = 0.97, 95% CI = [-35.15, 33.69])
+	-----
+	ONEBACK_dPrime ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 0.11, p = 0.71, 95% CI = [-0.45, 0.66])
+		covid_grp[T.mdrtplus] (c = -1.11, p = 0.01, 95% CI = [-1.98, -0.24])**
+		has_comorbidities[T.1] (c = -0.56, p = 0.04, 95% CI = [-1.1, -0.02])*
+		employment_status[T.Working] (c = -0.72, p = 0.03, 95% CI = [-1.39, -0.05])*
+	-----
+	ONEBACK_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -30.2, p = 0.25, 95% CI = [-82.0, 21.61])
+		covid_grp[T.mdrtplus] (c = 71.7, p = 0.08, 95% CI = [-9.55, 152.96])
+		has_comorbidities[T.1] (c = 33.79, p = 0.19, 95% CI = [-16.59, 84.17])
+		employment_status[T.Working] (c = 35.01, p = 0.27, 95% CI = [-27.3, 97.33])
+	-----
+	TWOBACK_dPrime ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 0.2, p = 0.41, 95% CI = [-0.27, 0.66])
+		covid_grp[T.mdrtplus] (c = -1.14, p = 0.0, 95% CI = [-1.87, -0.41])**
+		has_comorbidities[T.1] (c = -0.59, p = 0.01, 95% CI = [-1.04, -0.14])**
+		employment_status[T.Working] (c = -0.89, p = 0.0, 95% CI = [-1.45, -0.33])**
+	-----
+	TWOBACK_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 16.0, p = 0.58, 95% CI = [-40.82, 72.82])
+		covid_grp[T.mdrtplus] (c = -25.36, p = 0.58, 95% CI = [-114.44, 63.72])
+		has_comorbidities[T.1] (c = 8.23, p = 0.77, 95% CI = [-47.02, 63.48])
+		employment_status[T.Working] (c = 21.62, p = 0.53, 95% CI = [-46.58, 89.82])
+	-----
+	STROOP_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -52.33, p = 0.02, 95% CI = [-97.82, -6.84])*
+		covid_grp[T.mdrtplus] (c = 13.87, p = 0.7, 95% CI = [-56.48, 84.22])
+		has_comorbidities[T.1] (c = 53.75, p = 0.02, 95% CI = [9.37, 98.13])*
+		employment_status[T.Working] (c = 38.46, p = 0.17, 95% CI = [-16.16, 93.07])
+	-----
+	STROOP_rAEI_RT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -1.76, p = 0.29, 95% CI = [-5.01, 1.49])
+		covid_grp[T.mdrtplus] (c = -2.53, p = 0.32, 95% CI = [-7.55, 2.5])
+		has_comorbidities[T.1] (c = -1.97, p = 0.22, 95% CI = [-5.14, 1.2])
+		employment_status[T.Working] (c = -1.26, p = 0.53, 95% CI = [-5.16, 2.65])
+	-----
+	MST_LDI ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 0.04, p = 0.31, 95% CI = [-0.03, 0.11])
+		covid_grp[T.mdrtplus] (c = -0.05, p = 0.37, 95% CI = [-0.16, 0.06])
+		has_comorbidities[T.1] (c = -0.05, p = 0.15, 95% CI = [-0.12, 0.02])
+		employment_status[T.Working] (c = -0.07, p = 0.1, 95% CI = [-0.15, 0.01])
+	-----
+	MST_testing_avgRT ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = 2.74, p = 0.9, 95% CI = [-41.25, 46.73])
+		covid_grp[T.mdrtplus] (c = -6.98, p = 0.84, 95% CI = [-76.09, 62.14])
+		has_comorbidities[T.1] (c = -6.01, p = 0.79, 95% CI = [-49.46, 37.43])
+		employment_status[T.Working] (c = -13.53, p = 0.61, 95% CI = [-66.18, 39.12])
+	-----
+	CognitiveCompositeScore ~ covid_grp + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mild] (c = -0.1, p = 0.66, 95% CI = [-0.54, 0.34])
+		covid_grp[T.mdrtplus] (c = 1.22, p = 0.0, 95% CI = [0.5, 1.94])**
+		has_comorbidities[T.1] (c = 0.58, p = 0.01, 95% CI = [0.14, 1.02])**
+		employment_status[T.Working] (c = 0.85, p = 0.0, 95% CI = [0.32, 1.37])**
+	-----
+	MentalCompositeScore ~ covid_grp + gender + region + employment_status + age + education_upd + has_comorbidities
+		covid_grp[T.mild] (c = -0.11, p = 0.65, 95% CI = [-0.56, 0.35])
+		covid_grp[T.mdrtplus] (c = 0.14, p = 0.7, 95% CI = [-0.56, 0.83])
+		employment_status[T.Working] (c = -0.01, p = 0.96, 95% CI = [-0.56, 0.54])
+		has_comorbidities[T.1] (c = -0.0, p = 0.99, 95% CI = [-0.45, 0.44])
+
+
+
+--------------------------------------------------
+Class name: over_1_year_infected
+Description: 
+    This set of models compares the data of participants who have been infected with COVID-19 over a year ago with moderate to severe symptoms to those with mild symptoms.
+
+Reference labels: {'covid_grp': 'mild', 'gender': 'female', 'region': 'rural', 'education_upd': 1, 'mentalhealthseekinghelp': '', 'comorbidity_sum': '', 'vaccinecovidsequenceupd': 0, 'netinfectioncount': 0}
+
+Value counts (n = 91):
+-----
+covid_grp:
+-----
+ Value     Proportion                             Count 
+ mild      =====================================  68    
+ mdrtplus  ============                           23    
+-----
+gender:
+-----
+ Value   Proportion                    Count 
+ male    ============================  52    
+ female  =====================         39    
+-----
+region:
+-----
+ Value     Proportion                           Count 
+ suburban  ==========                           19    
+ city      ===================================  65    
+ rural     ===                                  7     
+-----
+education_upd:
+-----
+ Value  Proportion                                     Count 
+ 2      =============================================  83    
+ 1      ====                                           8     
+-----
+mentalhealthseekinghelp:
+-----
+ Value  Proportion                                          Count 
+ 2      ==================================================  91    
+-----
+comorbidity_sum:
+-----
+ Value  Proportion                  Count 
+ 1      ====================        38    
+ 0      ==========================  48    
+ 2      ==                          4     
+ 4                                  1     
+-----
+vaccinecovidsequenceupd:
+-----
+ Value  Proportion                      Count 
+ 0      ==============================  56    
+ 1      ============                    23    
+ 2      ======                          12    
+-----
+netinfectioncount:
+-----
+ Value  Proportion                       Count 
+ 2      ===============================  57    
+ 3      =====                            10    
+ 1      =============                    24    
+-----
+Age:
+-----
+ Value      Proportion           Count 
+ (31, 100]  ===================  35    
+ (24, 31]   ==============       27    
+ (17, 24]   ===============      29    
+--------------------------------------------------
+Real models:
+	-----
+	ZEROBACK_dPrime ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.27, p = 0.4, 95% CI = [-0.89, 0.36])
+		vaccinecovidsequenceupd[T.1] (c = 0.59, p = 0.07, 95% CI = [-0.05, 1.23])
+		vaccinecovidsequenceupd[T.2] (c = 0.43, p = 0.29, 95% CI = [-0.37, 1.22])
+		has_multiple_infections[T.1] (c = -0.07, p = 0.85, 95% CI = [-0.77, 0.64])
+		has_comorbidities[T.1] (c = 0.22, p = 0.42, 95% CI = [-0.32, 0.77])
+		employment_status[T.Working] (c = -0.78, p = 0.07, 95% CI = [-1.62, 0.06])
+		timesince_inf1 (c = 0.0, p = 0.2, 95% CI = [-0.0, 0.01])
+	-----
+	ZEROBACK_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 81.94, p = 0.0, 95% CI = [34.14, 129.74])**
+		vaccinecovidsequenceupd[T.1] (c = -8.5, p = 0.73, 95% CI = [-57.37, 40.37])
+		vaccinecovidsequenceupd[T.2] (c = -55.32, p = 0.08, 95% CI = [-116.44, 5.8])
+		has_multiple_infections[T.1] (c = 52.41, p = 0.06, 95% CI = [-1.79, 106.61])
+		has_comorbidities[T.1] (c = -4.69, p = 0.83, 95% CI = [-46.5, 37.13])
+		employment_status[T.Working] (c = -43.93, p = 0.18, 95% CI = [-108.38, 20.53])
+		timesince_inf1 (c = -0.91, p = 0.0, 95% CI = [-1.46, -0.36])**
+	-----
+	ONEBACK_dPrime ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.95, p = 0.06, 95% CI = [-1.92, 0.03])
+		vaccinecovidsequenceupd[T.1] (c = -0.01, p = 0.99, 95% CI = [-1.05, 1.04])
+		vaccinecovidsequenceupd[T.2] (c = 0.9, p = 0.16, 95% CI = [-0.36, 2.17])
+		has_multiple_infections[T.1] (c = -0.32, p = 0.58, 95% CI = [-1.46, 0.81])
+		has_comorbidities[T.1] (c = -0.28, p = 0.52, 95% CI = [-1.15, 0.58])
+		employment_status[T.Working] (c = -0.39, p = 0.57, 95% CI = [-1.74, 0.95])
+		timesince_inf1 (c = -0.0, p = 0.68, 95% CI = [-0.01, 0.01])
+	-----
+	ONEBACK_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 88.36, p = 0.06, 95% CI = [-2.67, 179.39])
+		vaccinecovidsequenceupd[T.1] (c = -33.82, p = 0.5, 95% CI = [-131.17, 63.54])
+		vaccinecovidsequenceupd[T.2] (c = -40.78, p = 0.5, 95% CI = [-158.68, 77.11])
+		has_multiple_infections[T.1] (c = 43.65, p = 0.42, 95% CI = [-62.07, 149.36])
+		has_comorbidities[T.1] (c = 20.07, p = 0.62, 95% CI = [-60.37, 100.51])
+		employment_status[T.Working] (c = 71.14, p = 0.27, 95% CI = [-53.93, 196.2])
+		timesince_inf1 (c = -0.45, p = 0.43, 95% CI = [-1.55, 0.65])
+	-----
+	TWOBACK_dPrime ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -1.12, p = 0.0, 95% CI = [-1.85, -0.4])**
+		vaccinecovidsequenceupd[T.1] (c = 0.14, p = 0.72, 95% CI = [-0.61, 0.88])
+		vaccinecovidsequenceupd[T.2] (c = 0.71, p = 0.14, 95% CI = [-0.22, 1.64])
+		has_multiple_infections[T.1] (c = -0.51, p = 0.22, 95% CI = [-1.34, 0.31])
+		has_comorbidities[T.1] (c = -0.57, p = 0.08, 95% CI = [-1.21, 0.07])
+		employment_status[T.Working] (c = -0.46, p = 0.36, 95% CI = [-1.44, 0.53])
+		timesince_inf1 (c = 0.0, p = 0.28, 95% CI = [-0.0, 0.01])
+	-----
+	TWOBACK_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -39.77, p = 0.41, 95% CI = [-134.7, 55.16])
+		vaccinecovidsequenceupd[T.1] (c = -75.87, p = 0.13, 95% CI = [-173.19, 21.45])
+		vaccinecovidsequenceupd[T.2] (c = 15.96, p = 0.8, 95% CI = [-105.57, 137.49])
+		has_multiple_infections[T.1] (c = -0.96, p = 0.99, 95% CI = [-108.82, 106.9])
+		has_comorbidities[T.1] (c = -8.63, p = 0.84, 95% CI = [-92.41, 75.15])
+		employment_status[T.Working] (c = 57.91, p = 0.38, 95% CI = [-70.0, 185.82])
+		timesince_inf1 (c = -0.07, p = 0.9, 95% CI = [-1.15, 1.02])
+	-----
+	STROOP_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 65.9, p = 0.06, 95% CI = [-2.26, 134.06])
+		vaccinecovidsequenceupd[T.1] (c = 20.34, p = 0.58, 95% CI = [-51.28, 91.96])
+		vaccinecovidsequenceupd[T.2] (c = -5.79, p = 0.9, 95% CI = [-97.59, 86.01])
+		has_multiple_infections[T.1] (c = -38.13, p = 0.37, 95% CI = [-121.93, 45.67])
+		has_comorbidities[T.1] (c = 66.67, p = 0.03, 95% CI = [5.81, 127.52])*
+		employment_status[T.Working] (c = 2.3, p = 0.96, 95% CI = [-91.66, 96.26])
+		timesince_inf1 (c = -0.31, p = 0.46, 95% CI = [-1.12, 0.51])
+	-----
+	STROOP_rAEI_RT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.12, p = 0.96, 95% CI = [-4.92, 4.67])
+		vaccinecovidsequenceupd[T.1] (c = -0.14, p = 0.96, 95% CI = [-5.17, 4.9])
+		vaccinecovidsequenceupd[T.2] (c = -1.26, p = 0.7, 95% CI = [-7.72, 5.2])
+		has_multiple_infections[T.1] (c = -7.8, p = 0.01, 95% CI = [-13.69, -1.9])**
+		has_comorbidities[T.1] (c = -2.99, p = 0.17, 95% CI = [-7.27, 1.29])
+		employment_status[T.Working] (c = 1.94, p = 0.56, 95% CI = [-4.67, 8.55])
+		timesince_inf1 (c = 0.0, p = 0.89, 95% CI = [-0.05, 0.06])
+	-----
+	MST_LDI ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.05, p = 0.42, 95% CI = [-0.16, 0.07])
+		vaccinecovidsequenceupd[T.1] (c = 0.1, p = 0.09, 95% CI = [-0.01, 0.21])
+		vaccinecovidsequenceupd[T.2] (c = 0.14, p = 0.06, 95% CI = [-0.01, 0.28])
+		has_multiple_infections[T.1] (c = -0.04, p = 0.5, 95% CI = [-0.17, 0.09])
+		has_comorbidities[T.1] (c = -0.05, p = 0.3, 95% CI = [-0.15, 0.05])
+		employment_status[T.Working] (c = -0.01, p = 0.93, 95% CI = [-0.16, 0.14])
+		timesince_inf1 (c = 0.0, p = 0.12, 95% CI = [-0.0, 0.0])
+	-----
+	MST_testing_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -10.58, p = 0.78, 95% CI = [-85.7, 64.53])
+		vaccinecovidsequenceupd[T.1] (c = 46.17, p = 0.24, 95% CI = [-30.97, 123.32])
+		vaccinecovidsequenceupd[T.2] (c = 41.3, p = 0.41, 95% CI = [-57.49, 140.1])
+		has_multiple_infections[T.1] (c = -76.87, p = 0.09, 95% CI = [-164.6, 10.86])
+		has_comorbidities[T.1] (c = -0.92, p = 0.98, 95% CI = [-67.35, 65.52])
+		employment_status[T.Working] (c = -6.1, p = 0.91, 95% CI = [-108.78, 96.57])
+		timesince_inf1 (c = -0.18, p = 0.69, 95% CI = [-1.08, 0.72])
+	-----
+	CognitiveCompositeScore ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 1.03, p = 0.01, 95% CI = [0.27, 1.79])**
+		vaccinecovidsequenceupd[T.1] (c = -0.41, p = 0.3, 95% CI = [-1.18, 0.36])
+		vaccinecovidsequenceupd[T.2] (c = -0.85, p = 0.07, 95% CI = [-1.79, 0.08])
+		has_multiple_infections[T.1] (c = 0.46, p = 0.29, 95% CI = [-0.39, 1.31])
+		has_comorbidities[T.1] (c = 0.35, p = 0.29, 95% CI = [-0.31, 1.01])
+		employment_status[T.Working] (c = 0.52, p = 0.32, 95% CI = [-0.51, 1.55])
+		timesince_inf1 (c = -0.01, p = 0.24, 95% CI = [-0.01, 0.0])
+	-----
+	MentalCompositeScore ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + region + employment_status + age + education_upd + has_comorbidities
+		covid_grp[T.mdrtplus] (c = 0.15, p = 0.65, 95% CI = [-0.51, 0.81])
+		vaccinecovidsequenceupd[T.1] (c = -0.04, p = 0.92, 95% CI = [-0.75, 0.67])
+		vaccinecovidsequenceupd[T.2] (c = 0.55, p = 0.23, 95% CI = [-0.35, 1.46])
+		has_multiple_infections[T.1] (c = -1.33, p = 0.0, 95% CI = [-2.09, -0.56])**
+		employment_status[T.Working] (c = 0.55, p = 0.22, 95% CI = [-0.33, 1.43])
+		has_comorbidities[T.1] (c = 0.08, p = 0.8, 95% CI = [-0.52, 0.68])
+		timesince_inf1 (c = 0.0, p = 0.21, 95% CI = [-0.0, 0.01])
+
+
+
+--------------------------------------------------
+Class name: overall_infected
+Description: 
+    This set of models compares the data of participants who have been infected with COVID-19 with moderate to severe symptoms to those with mild symptoms.
+
+Reference labels: {'covid_grp': 'mild', 'gender': 'female', 'region': 'rural', 'education_upd': 1, 'mentalhealthseekinghelp': '', 'comorbidity_sum': '', 'vaccinecovidsequenceupd': 0, 'netinfectioncount': 0}
+
+Value counts (n = 108):
+-----
+covid_grp:
+-----
+ Value     Proportion                               Count 
+ mild      =======================================  85    
+ mdrtplus  ==========                               23    
+-----
+gender:
+-----
+ Value   Proportion                      Count 
+ male    ==============================  65    
+ female  ===================             43    
+-----
+region:
+-----
+ Value     Proportion                            Count 
+ suburban  =========                             21    
+ city      ====================================  79    
+ rural     ===                                   8     
+-----
+education_upd:
+-----
+ Value  Proportion                                    Count 
+ 2      ============================================  97    
+ 1      =====                                         11    
+-----
+mentalhealthseekinghelp:
+-----
+ Value  Proportion                                          Count 
+ 2      ==================================================  108   
+-----
+comorbidity_sum:
+-----
+ Value  Proportion                   Count 
+ 1      ===================          43    
+ 0      ===========================  60    
+ 2      =                            4     
+ 4                                   1     
+-----
+vaccinecovidsequenceupd:
+-----
+ Value  Proportion                   Count 
+ 0      ===========================  60    
+ 1      ===========                  24    
+ 2      ===========                  24    
+-----
+netinfectioncount:
+-----
+ Value  Proportion                   Count 
+ 2      ===========================  59    
+ 3      =====                        11    
+ 1      ================             36    
+ 0                                   2     
+-----
+Age:
+-----
+ Value      Proportion          Count 
+ (31, 100]  ==================  40    
+ (24, 31]   ==============      31    
+ (17, 24]   =================   37    
+--------------------------------------------------
+Real models:
+	-----
+	ZEROBACK_dPrime ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.25, p = 0.42, 95% CI = [-0.85, 0.35])
+		vaccinecovidsequenceupd[T.1] (c = 0.4, p = 0.19, 95% CI = [-0.2, 0.99])
+		vaccinecovidsequenceupd[T.2] (c = 0.78, p = 0.02, 95% CI = [0.11, 1.44])*
+		has_multiple_infections[T.1] (c = -0.08, p = 0.81, 95% CI = [-0.7, 0.54])
+		has_comorbidities[T.1] (c = 0.1, p = 0.7, 95% CI = [-0.38, 0.57])
+		employment_status[T.Working] (c = -0.8, p = 0.03, 95% CI = [-1.53, -0.07])*
+		timesince_inf1 (c = 0.0, p = 0.14, 95% CI = [-0.0, 0.01])
+	-----
+	ZEROBACK_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 81.22, p = 0.0, 95% CI = [36.47, 125.97])**
+		vaccinecovidsequenceupd[T.1] (c = -3.3, p = 0.88, 95% CI = [-47.75, 41.15])
+		vaccinecovidsequenceupd[T.2] (c = -61.41, p = 0.01, 95% CI = [-110.88, -11.95])**
+		has_multiple_infections[T.1] (c = 46.01, p = 0.05, 95% CI = [-0.23, 92.25])*
+		has_comorbidities[T.1] (c = -5.84, p = 0.75, 95% CI = [-41.45, 29.77])
+		employment_status[T.Working] (c = -31.53, p = 0.26, 95% CI = [-85.82, 22.76])
+		timesince_inf1 (c = -0.84, p = 0.0, 95% CI = [-1.31, -0.37])**
+	-----
+	ONEBACK_dPrime ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.98, p = 0.04, 95% CI = [-1.89, -0.07])*
+		vaccinecovidsequenceupd[T.1] (c = -0.01, p = 0.98, 95% CI = [-0.95, 0.93])
+		vaccinecovidsequenceupd[T.2] (c = 0.74, p = 0.15, 95% CI = [-0.28, 1.76])
+		has_multiple_infections[T.1] (c = -0.47, p = 0.34, 95% CI = [-1.43, 0.49])
+		has_comorbidities[T.1] (c = -0.08, p = 0.84, 95% CI = [-0.81, 0.66])
+		employment_status[T.Working] (c = -0.37, p = 0.52, 95% CI = [-1.49, 0.76])
+		timesince_inf1 (c = -0.0, p = 0.52, 95% CI = [-0.01, 0.01])
+	-----
+	ONEBACK_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 85.59, p = 0.05, 95% CI = [0.69, 170.48])*
+		vaccinecovidsequenceupd[T.1] (c = -21.52, p = 0.63, 95% CI = [-109.23, 66.18])
+		vaccinecovidsequenceupd[T.2] (c = -52.0, p = 0.28, 95% CI = [-147.37, 43.36])
+		has_multiple_infections[T.1] (c = 42.94, p = 0.35, 95% CI = [-46.69, 132.57])
+		has_comorbidities[T.1] (c = 18.55, p = 0.59, 95% CI = [-49.77, 86.86])
+		employment_status[T.Working] (c = 62.48, p = 0.24, 95% CI = [-42.52, 167.48])
+		timesince_inf1 (c = -0.5, p = 0.3, 95% CI = [-1.44, 0.44])
+	-----
+	TWOBACK_dPrime ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -1.16, p = 0.0, 95% CI = [-1.88, -0.45])**
+		vaccinecovidsequenceupd[T.1] (c = 0.09, p = 0.81, 95% CI = [-0.63, 0.8])
+		vaccinecovidsequenceupd[T.2] (c = 0.77, p = 0.06, 95% CI = [-0.03, 1.56])
+		has_multiple_infections[T.1] (c = -0.66, p = 0.08, 95% CI = [-1.41, 0.08])
+		has_comorbidities[T.1] (c = -0.35, p = 0.24, 95% CI = [-0.92, 0.23])
+		employment_status[T.Working] (c = -0.5, p = 0.26, 95% CI = [-1.37, 0.37])
+		timesince_inf1 (c = 0.0, p = 0.48, 95% CI = [-0.01, 0.01])
+	-----
+	TWOBACK_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -44.44, p = 0.34, 95% CI = [-136.19, 47.31])
+		vaccinecovidsequenceupd[T.1] (c = -71.26, p = 0.13, 95% CI = [-162.55, 20.03])
+		vaccinecovidsequenceupd[T.2] (c = 12.51, p = 0.81, 95% CI = [-88.7, 113.73])
+		has_multiple_infections[T.1] (c = 12.52, p = 0.8, 95% CI = [-82.42, 107.47])
+		has_comorbidities[T.1] (c = -11.2, p = 0.77, 95% CI = [-84.61, 62.21])
+		employment_status[T.Working] (c = 26.04, p = 0.65, 95% CI = [-85.03, 137.11])
+		timesince_inf1 (c = -0.3, p = 0.54, 95% CI = [-1.27, 0.66])
+	-----
+	STROOP_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 68.25, p = 0.06, 95% CI = [-1.49, 137.99])
+		vaccinecovidsequenceupd[T.1] (c = 23.15, p = 0.53, 95% CI = [-48.17, 94.46])
+		vaccinecovidsequenceupd[T.2] (c = -33.43, p = 0.42, 95% CI = [-114.33, 47.48])
+		has_multiple_infections[T.1] (c = -15.89, p = 0.69, 95% CI = [-93.53, 61.76])
+		has_comorbidities[T.1] (c = 35.71, p = 0.22, 95% CI = [-21.16, 92.57])
+		employment_status[T.Working] (c = 18.24, p = 0.68, 95% CI = [-68.66, 105.14])
+		timesince_inf1 (c = -0.09, p = 0.81, 95% CI = [-0.86, 0.67])
+	-----
+	STROOP_rAEI_RT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.37, p = 0.89, 95% CI = [-5.44, 4.7])
+		vaccinecovidsequenceupd[T.1] (c = 0.33, p = 0.9, 95% CI = [-4.85, 5.51])
+		vaccinecovidsequenceupd[T.2] (c = -1.03, p = 0.73, 95% CI = [-6.91, 4.85])
+		has_multiple_infections[T.1] (c = -7.68, p = 0.01, 95% CI = [-13.33, -2.04])**
+		has_comorbidities[T.1] (c = -3.65, p = 0.08, 95% CI = [-7.78, 0.48])
+		employment_status[T.Working] (c = 2.36, p = 0.47, 95% CI = [-3.96, 8.67])
+		timesince_inf1 (c = 0.0, p = 0.95, 95% CI = [-0.05, 0.06])
+	-----
+	MST_LDI ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -0.05, p = 0.36, 95% CI = [-0.17, 0.06])
+		vaccinecovidsequenceupd[T.1] (c = 0.07, p = 0.21, 95% CI = [-0.04, 0.19])
+		vaccinecovidsequenceupd[T.2] (c = 0.17, p = 0.01, 95% CI = [0.04, 0.3])**
+		has_multiple_infections[T.1] (c = -0.02, p = 0.7, 95% CI = [-0.15, 0.1])
+		has_comorbidities[T.1] (c = -0.04, p = 0.39, 95% CI = [-0.14, 0.05])
+		employment_status[T.Working] (c = -0.04, p = 0.54, 95% CI = [-0.19, 0.1])
+		timesince_inf1 (c = 0.0, p = 0.35, 95% CI = [-0.0, 0.0])
+	-----
+	MST_testing_avgRT ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = -7.11, p = 0.84, 95% CI = [-78.5, 64.29])
+		vaccinecovidsequenceupd[T.1] (c = 41.14, p = 0.26, 95% CI = [-30.59, 112.86])
+		vaccinecovidsequenceupd[T.2] (c = 20.38, p = 0.62, 95% CI = [-61.29, 102.05])
+		has_multiple_infections[T.1] (c = -44.13, p = 0.26, 95% CI = [-120.29, 32.04])
+		has_comorbidities[T.1] (c = -13.57, p = 0.64, 95% CI = [-71.18, 44.03])
+		employment_status[T.Working] (c = -15.79, p = 0.72, 95% CI = [-103.11, 71.54])
+		timesince_inf1 (c = -0.08, p = 0.84, 95% CI = [-0.87, 0.7])
+	-----
+	CognitiveCompositeScore ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + age**2 + age + GAD_New + PHQ9_New + region + has_comorbidities + employment_status + education_upd
+		covid_grp[T.mdrtplus] (c = 1.07, p = 0.0, 95% CI = [0.33, 1.8])**
+		vaccinecovidsequenceupd[T.1] (c = -0.26, p = 0.48, 95% CI = [-0.98, 0.46])
+		vaccinecovidsequenceupd[T.2] (c = -0.99, p = 0.01, 95% CI = [-1.78, -0.2])**
+		has_multiple_infections[T.1] (c = 0.55, p = 0.15, 95% CI = [-0.2, 1.29])
+		has_comorbidities[T.1] (c = 0.22, p = 0.45, 95% CI = [-0.35, 0.8])
+		employment_status[T.Working] (c = 0.59, p = 0.2, 95% CI = [-0.3, 1.47])
+		timesince_inf1 (c = -0.0, p = 0.42, 95% CI = [-0.01, 0.01])
+	-----
+	MentalCompositeScore ~ covid_grp + timesince_inf1 + vaccinecovidsequenceupd + has_multiple_infections + gender + region + employment_status + age + education_upd + has_comorbidities
+		covid_grp[T.mdrtplus] (c = 0.15, p = 0.65, 95% CI = [-0.5, 0.81])
+		vaccinecovidsequenceupd[T.1] (c = -0.02, p = 0.96, 95% CI = [-0.7, 0.66])
+		vaccinecovidsequenceupd[T.2] (c = 0.43, p = 0.27, 95% CI = [-0.34, 1.2])
+		has_multiple_infections[T.1] (c = -1.15, p = 0.0, 95% CI = [-1.84, -0.46])**
+		employment_status[T.Working] (c = 0.48, p = 0.23, 95% CI = [-0.31, 1.27])
+		has_comorbidities[T.1] (c = 0.01, p = 0.96, 95% CI = [-0.53, 0.56])
+		timesince_inf1 (c = 0.01, p = 0.14, 95% CI = [-0.0, 0.01])

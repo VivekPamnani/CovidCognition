@@ -1,0 +1,18 @@
+employment:
+    1. Working (full time)
+    2. Working (part-time)
+    3. Not working (on leave) 
+    4. Not working (looking for work)
+    5. Not working (retired)
+    6. Not working (student)
+    7. Not working (other) 
+    8. Volunteer workers
+    9. Casual and temporary employees
+    10. Homemaker
+    11. Home-keeping
+    12. Trainees/apprentices 
+    13. Employee on probation 
+    14. Foreign Employees 
+    15. Contract/Subcontract workers 
+
+

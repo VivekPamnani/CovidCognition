@@ -1,0 +1,472 @@
+{
+    "textmarker.savedHighlights": [
+        {
+            "pattern": {
+                "type": "string",
+                "expression": "['participant',\n 'validation_code',\n 'session_num_main',\n 'gender',\n 'gender_other',\n 'age',\n 'region',\n 'state',\n 'education',\n 'nback:1',\n 'stroop:1',\n 'mst:1',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'unhealthybehaviour:1',\n 'unhealthybehaviour:2',\n 'unhealthybehaviour:3',\n 'unhealthybehaviour:4',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": "'TIME_start',\n 'TIME_end',\n 'TIME_total',\n 'STROOP_accuracy',\n 'STROOP_avgRT',\n 'STROOP_base_accuracy',\n 'STROOP_base_avgRT',\n 'STROOP_main_accuracy',\n 'STROOP_main_avgRT',\n 'STROOP_cong_accuracy',\n 'STROOP_cong_avgRT',\n 'STROOP_incong_accuracy',\n 'STROOP_incong_avgRT',\n 'STROOP_IE_RT',\n 'STROOP_rAEI_RT',\n 'STROOP_IE_err',\n 'STROOP_rAEI_err',\n 'STROOP_IE_acc',\n 'ZEROBACK_score',\n 'ZEROBACK_matchRate',\n 'ZEROBACK_missRate',\n 'ZEROBACK_falseAlarms',\n 'ZEROBACK_avgRT',\n 'ZEROBACK_dPrime',\n 'ONEBACK_score',\n 'ONEBACK_matchRate',\n 'ONEBACK_missRate',\n 'ONEBACK_falseAlarms',\n 'ONEBACK_avgRT',\n 'ONEBACK_dPrime',\n 'TWOBACK_score',\n 'TWOBACK_matchRate',\n 'TWOBACK_missRate',\n 'TWOBACK_falseAlarms',\n 'TWOBACK_avgRT',\n 'TWOBACK_dPrime',\n 'zero_one_dPrime',\n 'one_two_dPrime',\n 'zero_two_dPrime',\n 'zero_one_avgRT',\n 'one_two_avgRT',\n 'zero_two_avgRT',\n 'MST_testing_accuracy',\n 'MST_old_accuracy',\n 'MST_sim_accuracy',\n 'MST_new_accuracy',\n 'MST_testing_avgRT',\n 'MST_old_avgRT',\n 'MST_sim_avgRT',\n 'MST_new_avgRT',\n 'MST_LDI',\n 'MST_trad',\n 'MST_REC',\n 'MST_perf_old',\n 'MST_perf_sim1',\n 'MST_perf_sim2',\n 'MST_perf_sim3',\n 'MST_perf_sim4',\n 'MST_perf_sim5',\n 'MST_perf_new',\n 'gender_time',\n 'age_time',\n 'region_time',\n 'state_time',\n 'employment_time',\n 'education_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'mentalhealthclosed_time',\n 'mentalhealthclosedrelation_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'mentalhealthhadhelp_time',\n 'mentalhealthpersonaldiagnosis_time',\n 'mentalhealthpersonaltreatment_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'bogusques1',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'covidvaccinestatus',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'covidsuspect',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'covidtest',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkorange"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'severityofcovidmedication:1',\n 'severityofcovidmedication:2',\n 'severityofcovidmedication:3',\n 'severityofcovidmedication:4',\n 'severityofcovidmedication:5',\n 'severityofcovidmedication:6',\n 'severityofcovidmedication:7',\n 'severityofcovidmedication:8',\n 'recoveryperspective',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'closedonepatient',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'vacMonthCowin:1',\n 'vacMonthCowin:2',\n 'vacMonthCowin:3',\n 'vacMonthCowin:4',\n 'code',\n 'aid',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'covidinfectionmonth:1',\n 'covidinfectionmonth:2',\n 'covidinfectionmonth:3',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkorange"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'covidinfectionmonth:4',\n 'covidinfectionmonth:5',\n 'covidinfectionmonth:6',\n 'covidinfectionmonth:7',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkorange"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'gad_score',\n 'panas_score',\n 'panas_pa_score',\n 'panas_na_score',\n",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'phq_score',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'phq9_score',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": "'gad7_score',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'stai_t_score',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'delirium_score',\n 'employment',\n 'mentalhealthclosed',\n 'mentalhealthclosedrelation',\n 'mentalhealthclosedrelation_other',\n 'mentalhealthhadhelp',\n 'personaldiagnosis',\n 'personaldiagnosis_other',\n 'personaltreatment',\n 'personaltreatment_other',\n 'mentalhealthseekinghelp',\n 'personalcurrentidagnosis',\n 'personalcurrentidagnosis_other',\n 'mentalhealthhelpfrequency',\n 'comorbidity',\n 'comorbidity_other',\n 'covid_grp',\n 'covid_dur',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'timesince_inf1',\n 'timesince_inf2',\n 'timesince_inf3',\n 'timesince_infLatest',\n 'id',\n 'session_num_web',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'CognitiveCompositeScore',\n 'MentalCompositeScore'",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'nback_time',\n 'stroop_time',\n 'mst_time',\n 'uid',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'vaccinecovidsequence:4',\n 'vaccinecovidsequence:5',\n 'vacName:1',\n 'vacName:2',\n 'vacName:3',\n 'vacName:4',\n 'vacName:other:4',\n 'vacMonth:1',\n 'vacMonth:2',\n 'vacMonth:3',\n 'vacMonth:4',\n 'vacEffectsExist:1',\n 'vacEffects:1',\n 'vacEffects:2',\n 'vacEffects:3',\n 'vacEffects:4',\n 'vacEffects:5',\n 'vacEffects:6',\n 'vacEffects:7',\n 'vacEffects:8',\n 'vacEffects:9',\n 'vacEffects:10',\n 'vacEffects:11',\n 'vacEffects:12',\n 'vacEffectsDoses:1',\n 'vacEffectsDoses:2',\n 'vacEffectsDoses:3',\n 'vacEffectsDoses:4',\n 'vacEffectsDuration:1',\n 'vacEffectsSeverity:1',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'panas_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'bogusques1_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "green"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'mentalhealthseekinghelp_time',\n 'mentalhealthpersonaldiagnosiscurrent_time',\n 'mentalhealthhavinghelp_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'physhealth_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'unhealthybehaviour_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'validate_upi_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'closedonepatient_time',\n 'healthymessage_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'healthymessage_suicide_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'is_paid',\n 'ref',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'symseq',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'covidtest_time',\n 'covidsuspect_time',\n 'covidinfectionmonth_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'covidvaccinestatus_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'severityofcovid2_time',\n 'severityofcovidmedication_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'close_covidinfectionmonth_table_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'delirium_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'phq_time',\n 'gad_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'is_complete',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'mentalhealthinformation_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'message1_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'upi',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'src_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'phq9_time',\n 'gad7_time',\n 'stai_t_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'src',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'recoveryperspective_time',\n 'durationoftreatment_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'vaccinecovidsequence_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "olivedrab"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'vacName_time',\n 'vacMonth_time',\n 'close_vacMonth_table_time',\n 'vacEffectsExist_time',\n 'vacEffects_time',\n 'vacEffectsDoses_time',\n 'vacEffectsDuration_time',\n 'vacEffectsSeverity_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'vacMonthCowin_time',\n 'close_vacMonthCowin_table_time',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "indianred"
+        },
+        {
+            "pattern": {
+                "type": "string",
+                "expression": " 'stai_t_score:1',",
+                "ignoreCase": false,
+                "wholeMatch": false
+            },
+            "color": "darkred"
+        }
+    ]
+}

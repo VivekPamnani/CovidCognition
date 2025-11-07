@@ -1,0 +1,37 @@
+ipynb_
+data/csv_files/
+data_cc/csv_files/
+data_archive/*
+data_cc/
+data_*
+db_backups/*
+db.sqlite3
+.api_token.json
+img_setter/Set\ *
+img_setter/img_list_*
+img_setter/set_*
+psytoolkit scripts/nback_library.psy
+psytoolkit scripts/mst_40_2408_new.psy
+parsers/analysis_plots/*
+parsers/glm_models/*
+parsers/codes/*
+parsers/loc.py
+.VSCodeCounter/
+parsers/expParser.py
+parsers/surveyParser.py
+parsers/pieGen.py
+*__pycache__/
+parsers/temp.py
+parsers/corr_df.xlsx
+parsers/temp_kde_plots/
+parsers/.venv/
+Plots\ \(longitudinal\)/*
+db_backups_cloud/*
+db_backups_org/*
+.venv/*
+aruneek_files/temp_kde_plots/*
+*.pkl
+*.xlsx
+*.7z
+*.zip
+*.csv

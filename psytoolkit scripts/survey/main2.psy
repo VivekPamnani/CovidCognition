@@ -1,0 +1,155 @@
+# check the large survey-library for ready-to-run examples you can
+# cut and paste here
+
+
+page: begin
+
+l:
+t: info
+q: Hello. Before you start the survey, you must generate a 6 character unique ID. It is very simple, and has 3 parts: <br>
+1. first two initials (lowercase) of your first name <br>
+2. first two initials (lowercase) of your last name <br>
+3. last two digits of your birth year <br>
+<br>
+For example, my name is Vivek Pamnani, and I was born in the year 1999. My unique ID will be vipa99.
+
+l: uid_1
+t: textline
+o: link
+q: First 2 initials of first name. For example, my first name is "Vivek" so here I would fill "vi". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_2
+t: textline
+o: link
+q: First 2 initials of last name. For example, my last name is "Pamnani" so here I would fill "pa". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_3
+t: textline
+o: link
+q: Last 2 digits of your birth year. For example, my birth year is 1999, so here I would fill "99".
+- {require, min=0, max=99, length=2, size=2}
+
+l:
+t: info
+o: link
+q: <b>Why are we asking you to do this?</b><br>
+This unique ID is so we can link your survey response data to any follow-up surveys without collecting any of your personal information.
+
+page: end
+
+l: session_num
+t: set
+- calc 2
+
+l: disc
+t: info
+q: Hello <br>
+In this experiment, you will be present with 4 tasks: <br>
+1. N-back task <br>
+2. Stroop task<br>
+3. SART <br>
+4. MST <br>
+For each section you will be provided appropriate instructions to proceed with the task.
+
+random: begin
+
+l: nback
+t: experiment
+- allback
+
+l: stroop
+t: experiment
+- stroop_fin
+
+l: sart
+t: experiment
+- sart_mini
+
+l: mst
+t: experiment
+- MST_40_2
+
+random: end
+
+l: message5
+t: info
+q: You made it! Thank you for completing the experiments. <br><br> Now for the last part of the survey, you will be asked questions pertaining to your well-being, general lifestyle/condition and impact of COVID-19 virus (if any).
+
+### ---- PANAS
+
+scale: scalePanas
+- {score=0} very slightly <br> or not at all
+- {score=1} a little
+- {score=2} moderately
+- {score=3} quite a bit
+- {score=4} extremely
+
+scale: scale_PHQ_GAD
+- {score=0} Not at all
+- {score=1} Several days
+- {score=2} More than half the days
+- {score=3} Nearly every day
+
+# 1,2,4,6,9 are NA
+# 3,5,7,8,10 are PA
+l: panas
+q: Thinking about yourself and how you have been <b>feeling</b> recently, <em>to what extent</em> have you felt:
+o: link width 50%
+t: scale scalePanas
+- {reverse} Upset
+- {reverse} Hostile
+- Alert
+- {reverse} Ashamed
+- Inspired
+- {reverse} Nervous
+- Determined
+- Attentive
+- {reverse} Afraid
+- Active
+
+l: phq
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: link width 50%
+t: scale scale_PHQ_GAD
+- Little interest or pleasure in doing things
+- Feeling down, depressed, or hopeless
+
+l: gad
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: link width 50%
+t: scale scale_PHQ_GAD
+- Feeling nervious, anxious, or on edge
+- Not being able to stop or control worrying
+
+l:
+t: info
+q: Thanks for sharing your responses, now we are in the last phase of the study. Here we will ask you some covid pandemic related questions. We request you to read the questions carefully and register your response kindly.
+
+scale: frequency
+- {score=0} Not at all
+- {score=1} several days
+- {score=2} more than half the days
+- {score=3} nearly every day
+
+scale: frequency3
+- {score=1} I haven’t been doing this at all
+- {score=2} I’ve been doing this a little bit
+- {score=3} I’ve been doing this a medium amount
+- {score=4} I’ve been doing this a lot
+
+page: begin
+
+
+l: finalmessage
+t: info
+q: That's the end of the survey! Enter your UPI address below and click continue to end the survey. :)
+
+l: upi
+t: textline
+o: link
+q: Please provide a UPI ID to transfer Rs 200/- for incentive. Thank You!
+- 
+
+page: end

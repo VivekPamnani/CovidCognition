@@ -1,0 +1,218 @@
+bitmaps
+  instructions1
+  instructions1_1
+  instructions2
+  instructions3
+  instructions4
+  correct
+  mistake
+  fixpoint
+  yellowyellow 
+  yellowgreen  
+  yellowblue   
+  yellowred    
+  redyellow    
+  redgreen     
+  redblue      
+  redred       
+  greenyellow  
+  greengreen   
+  greenblue    
+  greenred     
+  blueyellow   
+  bluegreen    
+  blueblue     
+  bluered
+  dog
+  chair
+  boat
+  windo
+  block
+  fan
+  wheel
+  tray
+  bottle
+  fence
+  paper
+  light
+
+fonts
+  arial 20
+
+options
+  fullscreen
+  background color 2C2C2C
+  scale
+
+# table: write condition,stimulus,response
+
+table stroop
+  "yellow yellow 1" yellowyellow 4
+  "yellow yellow 1" yellowyellow 4
+  "yellow yellow 1" yellowyellow 4
+  "yellow green  0" yellowgreen  2
+  "yellow blue   0" yellowblue   3
+  "yellow red    0" yellowred    1
+  "red yellow    0" redyellow    4
+  "red green     0" redgreen     2
+  "red blue      0" redblue      3
+  "red red       1" redred       1
+  "red red       1" redred       1
+  "red red       1" redred       1
+  "green yellow  0" greenyellow  4
+  "green green   1" greengreen   2
+  "green green   1" greengreen   2
+  "green green   1" greengreen   2
+  "green blue    0" greenblue    3
+  "green red     0" greenred     1
+  "blue yellow   0" blueyellow   4
+  "blue green    0" bluegreen    2
+  "blue blue     1" blueblue     3
+  "blue blue     1" blueblue     3
+  "blue blue     1" blueblue     3
+  "blue red      0" bluered      1
+
+task stroop
+  table stroop
+  keys r g b y
+  set $jitter random 0 100
+  set $delay_time expression 450 + $jitter 
+  delay $delay_time
+  show bitmap fixpoint # stimulus 1
+  delay 200
+  clear 1 # remove fixpoint 
+  delay 100
+  show bitmap @2 # stimulus 2
+  readkey @3 2000
+  clear 2 # remove stimulus 2
+  if STATUS == CORRECT
+    show bitmap correct # stimulus 3 (feedback)
+  fi
+  if STATUS != CORRECT  # stimulus 3 (feedback)
+    show bitmap mistake
+  fi
+  delay 500
+  clear 3 # remove feedback stimulus
+  save BLOCKNAME @1 TABLEROW KEY STATUS RT
+
+table base
+  "dog green    2"  dog     2
+  "wheel green  2"  wheel   2
+  "chair blue   2"  chair   3
+  "window green 2"  windo   2
+  "block blue   2"  block   3
+  "tray blue    2"  tray    3
+  "boat yellow  2"  boat    4
+  "fence yellow 2"  fence   4
+  "light yellow 2"  light   4
+  "fan red      2"  fan     1
+  "bottle red   2"  bottle  1
+  "paper red    2"  paper   1
+ 
+table mix
+  "dog green    2"  dog     2
+  "wheel green  2"  wheel   2
+  "chair blue   2"  chair   3
+  "window green 2"  windo   2
+  "block blue   2"  block   3
+  "tray blue    2"  tray    3
+  "boat yellow  2"  boat    4
+  "fence yellow 2"  fence   4
+  "light yellow 2"  light   4
+  "fan red      2"  fan     1
+  "bottle red   2"  bottle  1
+  "paper red    2"  paper   1
+  "yellow yellow 1" yellowyellow 4
+  "yellow yellow 1" yellowyellow 4
+  "yellow yellow 1" yellowyellow 4
+  "yellow green  0" yellowgreen  2
+  "yellow blue   0" yellowblue   3
+  "yellow red    0" yellowred    1
+  "red yellow    0" redyellow    4
+  "red green     0" redgreen     2
+  "red blue      0" redblue      3
+  "red red       1" redred       1
+  "red red       1" redred       1
+  "red red       1" redred       1
+  "green yellow  0" greenyellow  4
+  "green green   1" greengreen   2
+  "green green   1" greengreen   2
+  "green green   1" greengreen   2
+  "green blue    0" greenblue    3
+  "green red     0" greenred     1
+  "blue yellow   0" blueyellow   4
+  "blue green    0" bluegreen    2
+  "blue blue     1" blueblue     3
+  "blue blue     1" blueblue     3
+  "blue blue     1" blueblue     3
+  "blue red      0" bluered      1
+
+task all_type
+  table mix
+  keys r g b y
+  set $jitter random 0 100
+  set $delay_time expression 450 + $jitter 
+  delay $delay_time
+  show bitmap fixpoint # stimulus 1
+  delay 200
+  clear 1 # remove fixpoint 
+  delay 100
+  show bitmap @2 # stimulus 2
+  readkey @3 2000
+  clear 2 # remove stimulus 2
+  # if STATUS == CORRECT
+  #   show bitmap correct # stimulus 3 (feedback)
+  # fi
+  # if STATUS != CORRECT  # stimulus 3 (feedback)
+  #   show bitmap mistake
+  # fi
+  delay 500
+  # clear 3 # remove feedback stimulus
+  save BLOCKNAME @1 TABLEROW KEY STATUS RT
+
+task base
+  table base
+  keys r g b y
+  set $jitter random 0 100
+  set $delay_time expression 450 + $jitter 
+  delay $delay_time
+  show bitmap fixpoint # stimulus 1
+  delay 200
+  clear 1 # remove fixpoint 
+  delay 100
+  show bitmap @2 # stimulus 2
+  readkey @3 2000
+  clear 2 # remove stimulus 2
+  if STATUS == CORRECT
+    show bitmap correct # stimulus 3 (feedback)
+  fi
+  if STATUS != CORRECT  # stimulus 3 (feedback)
+    show bitmap mistake
+  fi
+  delay 500
+  clear 3 # remove feedback stimulus
+  save BLOCKNAME @1 TABLEROW KEY STATUS RT
+
+message instructions1
+message instructions1_1
+
+block baseline
+  tasklist
+    base 6 no_repeat
+  end
+
+message instructions2
+
+message instructions3
+
+block practice
+  tasklist
+    stroop 6 no_repeat
+  end
+
+message instructions4
+
+block main
+  tasklist
+    all_type 120 all_before_repeat
+  end

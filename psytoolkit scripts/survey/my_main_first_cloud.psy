@@ -1,0 +1,944 @@
+# -----------------------------------------------
+# UNIQUE ID
+# -----------------------------------------------
+
+page: begin
+
+l:
+t: info
+q: Hello. Before you start the survey, you must generate a 6 character unique ID. It is very simple, and has 3 parts: <br>
+1. first two initials (lowercase) of your first name <br>
+2. first two initials (lowercase) of your last name <br>
+3. last two digits of your birth year <br>
+<br>
+For example, my name is Vivek Pamnani, and I was born in the year 1999. My unique ID will be vipa99.
+
+l: uid_1
+t: textline
+o: require link
+q: First 2 initials of first name. For example, my first name is "Vivek" so here I would fill "vi". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_2
+t: textline
+o: require link
+q: First 2 initials of last name. For example, my last name is "Pamnani" so here I would fill "pa". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_3
+t: textline
+o: require link
+q: Last 2 digits of your birth year. For example, my birth year is 1999, so here I would fill "99".
+- {require, min=0, max=99, length=2, size=2}
+
+# l:
+# t: info
+# o: link
+# q: <b>Why are we asking you to do this?</b><br>
+# This unique ID is so we can link your survey response data to any follow-up surveys without collecting any of your personal information.
+
+page: end
+
+# -----------------------------------------------
+
+
+l: session_num
+t: set
+- calc 1
+
+# -----------------------------------------------
+# DEMOGRAPHICS
+# -----------------------------------------------
+
+l: ins_demographics
+t: info
+q: Welcome to the survey, {$uid_1}{$uid_2}{$uid_3}! We will ask you a demographic questions. Please click the button below to start the survey.
+
+page: begin
+
+l: gender
+t: radio
+o: require link
+q: To which gender identity do you mostly identify?
+- Man
+- Woman
+- Transgender Woman
+- Transgender Man
+- Non-Binary Gender
+- Prefer not to say
+- {other,size=30} Prefer to self-describe 
+
+l: age
+t: textline
+o: require link
+q: How old are you?
+- {min=18,max=70}
+
+page: end
+
+l: region
+t: radio
+o: require link
+q: What kind of area do you live in?
+- City
+- Sub-urban
+- Rural
+
+l: state
+t: radio
+o: require link
+q: Choose the state/union territory where you are residing currently.
+- Andhra Pradesh (AP)
+- Arunachal Pradesh (AR)
+- Assam (AS)
+- Bihar (BR)
+- Chhattisgarh (CG)
+- Goa (GA)
+- Gujarat (GJ)
+- Haryana (HR)
+- Himachal Pradesh (HP)
+- Jammu and Kashmir (JK)
+- Jharkhand (JH)
+- Karnataka (KA)
+- Kerala (KL)
+- Madhya Pradesh (MP)
+- Maharashtra (MH)
+- Manipur (MN)
+- Meghalaya (ML)
+- Mizoram (MZ)
+- Nagaland (NL)
+- Odisha(OR)
+- Punjab (PB)
+- Rajasthan (RJ)
+- Sikkim (SK)
+- Tamil Nadu (TN)
+- Telangana (TS)
+- Tripura (TR)
+- Uttar Pradesh (UP)
+- Uttarakhand (UK)
+- West Bengal (WB) <br><hr><b>Union Territories</b>
+- Andaman and Nicobar Islands(AN)
+- Chandigarh (CH)
+- Dadra and Nagar Haveli (DN)
+- Daman and Diu (DD)
+- National Capital Territory of Delhi (DL)
+- Lakshadweep (LD)
+- Pondicherry (PY)
+
+l: employment
+t: check
+o: require 1
+q: Choose the option that best describes your employment status.
+- Working (full time)
+- Working (part-time)
+- Not working (on a leave) 
+- Not working (looking for work)
+- Not working (retired)
+- Not working (student)
+- Not working (other) 
+- Volunteer workers
+- Casual and temporary employees
+- Home maker
+- Home-keeping
+- Trainees/apprentices 
+- Employee on probation 
+- Foreign Employees 
+- Contract / Subcontract workers 
+
+l: education
+t: radio
+o: link
+q: Select the option which best describes your latest education status.
+- No Formal School Education
+- Vocational Education or Skill Training, like Carpentry, Mechanic skill learning
+- <= Level IV/V
+- Level VI - Level X 
+- Level XI - Level XII or Higher Secondary 
+- Graduation 
+- Post Graduation 
+- Diploma
+- PhD
+- Professional Courses, like MBA
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Cognitive Battery
+# -----------------------------------------------
+
+l: disc
+t: info
+q: You have completed the first part of the survey questions! <br>
+Now, we will ask you to play three cognitive games (in random order). Each game requires you to perform different tasks. Instructions specific to the game will be presented as you will proceed. <br>
+1. Memory Game (NB Game)<br>
+2. Speed Game (SE Game)<br>
+3. MST Game<br>
+For each one, you will be instructed as you play.
+
+random: begin
+
+l: nback
+t: experiment
+- allback
+
+l: nback_break
+t: info
+o: link
+q: You have completed game NB! If you feel tired or fatigued, please take a break for a few minutes and click the following button to continue when ready. <br>Note that this break is not for you to browse the internet or play music, so please keep your phone away.
+
+l: stroop
+t: experiment
+- stroop_fin
+
+l: stroop_break
+t: info
+o: link
+q: You have completed game SE! If you feel tired or fatigued, please take a break for a few minutes and click the following button to continue when ready. <br>Note that this break is not for you to browse the internet or play music, so please keep your phone away.
+
+l: mst
+t: experiment
+- MST_40
+
+l: mst_break
+t: info
+o: link
+q: You have completed game MST! If you feel tired or fatigued, please take a break for a few minutes and click the following button to continue when ready. <br>Note that this break is not for you to browse the internet or play music, so please keep your phone away.
+
+random: end
+
+l: message5
+t: info
+q: You made it! Thank you for completing the experiments. <br><br> Now for the last part of the survey, you will be asked questions pertaining to your well-being, general lifestyle/condition, and related to COVID-19 virus.
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Well-being scales
+# -----------------------------------------------
+
+scale: scalePanas
+- {score=0} very slightly <br> or not at all
+- {score=1} a little
+- {score=2} moderately
+- {score=3} quite a bit
+- {score=4} extremely
+
+scale: scale_PHQ_GAD
+- {score=0} Not at all
+- {score=1} Several days
+- {score=2} More than half the days
+- {score=3} Nearly every day
+
+scale: scale_stai_10
+- {score=0} Not at all
+- {score=1} Somewhat
+- {score=2} Moderately so
+- {score=3} Very much so
+
+# -----------------------------------------------
+
+l: ins_wellbeing
+t: info
+q: The following questions will be about your well-being. Please read the questions carefully and choose the most appropriate description or option.
+
+# -----------------------------------------------
+# Well-being: PANAS
+# -----------------------------------------------
+
+# 1,2,4,6,9 are NA
+# 3,5,7,8,10 are PA
+l: panas
+q: Thinking about yourself and how you have been <b>feeling</b> recently (for the past few days, including today), <em>to what extent</em> have you felt:
+o: require link width 50%
+t: scale scalePanas
+- {reverse} Upset
+- {reverse} Hostile
+- Alert
+- {reverse} Ashamed
+- Inspired
+- {reverse} Nervous
+- Determined
+- Attentive
+- {reverse} Afraid
+- Active
+
+# 1,3,5,9,10,12,14,16,17,19 are PA
+# 2,4,6,7,8,11,13,15,18,20 are NA
+# l: panas20
+# q: Thinking about yourself and how you have been <b>feeling</b> recently (for the past few days, including today), <em>to what extent</em> have you felt:
+# o: require link width 50%
+# t: scale scalePanas
+# - Interested
+# - Distressed
+# - Excited
+# - Upset
+# - Strong
+# - Guilty
+# - Scared
+# - Hostile
+# - Enthusiastic
+# - Proud
+# - Irritable
+# - Alert
+# - Ashamed
+# - Inspired
+# - Nervous
+# - Determined
+# - Attentive
+# - Jittery
+# - Active
+# - Afraid
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Well-being: PHQ-9
+# -----------------------------------------------
+
+l: phq9
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: require link width 50%
+t: scale scale_PHQ_GAD
+- Little interest or pleasure in doing things
+- Feeling down, depressed, or hopeless
+- Trouble falling asleep, staying asleep, or sleeping too much.
+- Feeling tired of having little energy
+- Poor appetite or overeating
+- Feeling bad about yourself - or that you're a failure or have let yourself or your family down.
+- Trouble concentrating on things, such as reading the newspaper or watching television.
+- Moving or speaking so slowly that other people could have noticed. Or, the opposite - being so fidgety or restless that you have been moving around a lot more than usual.
+- Thoughts that you would be better off dead or of hurting yourself in some way.
+
+l: phq9_score
+t: set
+- sum $phq9
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Well-being: GAD-7
+# -----------------------------------------------
+
+l: gad7
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: require link width 50%
+t: scale scale_PHQ_GAD
+- Feeling nervous, anxious, or on edge
+- Not being able to stop or control worrying
+- Worrying too much about different things
+- Trouble relaxing
+- Being so restless that it is hard to sit still
+- Becoming easily annoyed or irritable
+- Feeling afraid as if something awful might happen
+
+l: gad7_score
+t: set
+- sum $gad7
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Well-being: STAI
+# -----------------------------------------------
+
+# page: begin
+# 
+# l: stai_s
+# q: A number of statements which people have used to describe themselves are given below. Read each statement and then circle the number at the end of the statement that indicates HOW YOU FEEL RIGHT NOW‚ that is‚ at this moment. There are no right or wrong answers. Do not spend too much time on any one statement but give the answer which seems to describe your present feelings best. Thank you.
+# o: require link width 50%
+# t: scale scale_stai_10
+# - I feel upset.
+# - I feel frightened.
+# - I feel nervous.
+# - I am jittery.
+# - I feel confused.
+# 
+
+l: stai_t
+q: Now we will present a number of statements which people have used to describe themselves are given below. Read each statement and then circle the number at the end of the statement that indicates HOW YOU GENERALLY FEEL. There are no right or wrong answers. Do not spend too much time on any one statement but give the answer which seems to describe how you generally feel. Thank you.
+o: require link width 50%
+t: scale scale_stai_10
+- I feel that difficulties are piling up so that I cannot overcome them.
+- I worry too much over something that really doesn't matter.
+- Some unimportant thoughts run through my mind and bothers me.
+- I take disappointments so keenly that I can't put them out of my mind.
+- I get in a state of tension or turmoil as I think over my recent concerns and interests.
+
+l: stai_t_score
+t: set
+- sum $stai_t
+# 
+# page: end
+
+# -----------------------------------------------
+
+
+l:
+t: info
+q: Thanks for sharing your responses; now we are in the last phase of the study. Here we will ask you some COVID pandemic related questions. We request you to read the questions carefully and register your response kindly.
+
+# -----------------------------------------------
+# Unhealthy Behaviours
+# -----------------------------------------------
+
+scale: changes
+- {score=0} Decreased greatly
+- {score=1} Decreased slightly
+- {score=2} Stayed the same
+- {score=3} Increased slightly
+- {score=4} Increased greatly
+- {score=5} Not applicable
+
+# l: unhealthybehaviour
+# t: scale changes
+# o: link width 50%
+# q: Describe the change in frequency of the following, especially after the pandemic? For items that do not apply, please choose the "Not applicable" option.
+# - Average daily time on the internet other than work or education (social media, binge-watching shows etc.)
+# - Alcohol/Drug/ Tobacco Cigarettes use
+# - {reverse} Exercise
+# - {reverse} Meditation
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Bogus Question
+# -----------------------------------------------
+
+l: bogusques1
+t: radio
+q: If today was Saturday, what would be the day after tomorrow?
+- Sunday
+- Monday
+- Tuesday
+- Wednesday
+- Thursday
+- Friday
+- Saturday
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Mental Health: Familial History
+# -----------------------------------------------
+
+l: ins_mentalHealthFamilial
+t: info
+q: Now we will ask you questions about your family's mental health history. Please read the questions carefully and choose the most appropriate description or option.
+
+l: mentalhealthclosed
+t: radio
+o: require link
+q: Have any of your family members or relatives been diagnosed with a mental illness or psychological health issues (e.g., anxiety or stress)?
+- Yes
+- No
+
+l: jump1
+t: jump
+- if $mentalhealthclosed == 2 then goto ins_mentalHealthPersonal
+
+l: mentalhealthclosedrelation
+t: radio
+o: require link
+q: How are you related to the family member or relative who has been diagnosed with mental illness? If you had more than one family member affected due to mental illness, please select the option that describes the <b>closest relationship.</b>
+- Sibling
+- Cousin
+- Parent
+- Grand Parent
+- Uncle
+- Aunt
+- Partner
+- Spouse
+- {other,size=30} Prefer to self-describe
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Mental Health: Personal History
+# -----------------------------------------------
+
+l: ins_mentalHealthPersonal
+t: info
+q: Now we will ask you questions about your mental health history. Please read the questions carefully and choose the most appropriate description or option.
+
+page: begin
+
+l: mentalhealthhadhelp
+t: radio
+o: require link
+q: Have you ever sought psychological help from professionals like therapists or psychiatrists before the COVID-19 pandemic?
+- Yes
+- No
+
+page: end
+
+l: jump2
+t: jump
+- if $mentalhealthhadhelp == 2 then goto ins_mentalHealthCurrent
+
+page: begin
+
+l: mentalhealthpersonaldiagnosis
+t: check
+o: link
+q: If known, please choose the mental health diagnosis that best matches your condition(s) at the time. You can choose multiple options if required.
+- Depression
+- Mania/Bipolar disorder
+- Psychotic disorders (including schizophrenia)
+- Anxiety disorder
+- Posttraumatic stress disorder
+- Eating disorder
+- Compulsive disorder (OCD)
+- Substance abuse or Addiction disorder
+- Attention disorder (ADD or ADHD)
+- Somatoform disorder
+- Personality disorder
+- Autism Spectrum Disorder (including Asperger's Syndrome)
+- Cognitive disorder/dementia
+- {other,size=30} Please specify if there are any other issues
+
+
+l: mentalhealthpersonaltreatment
+t: check
+o: link
+q: If you have consulted the professional/s, please describe the kind of mental health treatment(s) you required. You can choose multiple options if required.
+- Psychotherapy/counselling
+- Psychiatric medication
+- Hospitalization
+- {other,size=30} Prefer to self-describe
+
+page: end
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Mental Health: Current Status
+# -----------------------------------------------
+
+l: ins_mentalHealthCurrent
+t: info
+q: Now we will ask you questions about your current mental health. Please read the questions carefully and choose the most appropriate description or option.
+
+page: begin
+
+l: mentalhealthseekinghelp
+t: radio
+o: require link
+q: Are you currently consulting any mental health professional (e.g., psychotherapist or psychiatrist or counsellor)?
+- Yes
+- No
+
+page: end
+
+l: mentalhealthxyz
+t: jump
+- if $mentalhealthseekinghelp == 2 then goto physhealth
+
+l: mentalhealthpersonaldiagnosiscurrent
+t: check
+o: link
+q: If known, please choose the mental health diagnosis that best matches your condition(s). You can choose multiple options if required.
+- Depression
+- Mania/Bipolar disorder
+- Psychotic disorders (including schizophrenia)
+- Anxiety disorder
+- Posttraumatic stress disorder
+- Eating disorder
+- Compulsive disorder (OCD)
+- Substance abuse or Addiction disorder
+- Attention disorder (ADD or ADHD)
+- Somatoform disorder
+- Personality disorder
+- Autism Spectrum Disorder (including Asperger's Syndrome)
+- Cognitive disorder/dementia
+- {other,size=30} Please specify if there are any other issues
+
+l: mentalhealthhavinghelp
+t: check
+o: require link
+q: If you are consulting any mental health professionals, please choose the options that best matches your frequency of consultation.
+- SOS - emergency/need basis
+- Once a month
+- Twice a month
+- Almost every week/Quite Frequently 
+- Once in 2 months 
+- Once in 3 months
+- Once in 5 months 
+- Once in 6 months
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Comorbidities
+# -----------------------------------------------
+
+l: physhealth
+t: check
+o: link
+q: Do you have any health issues related to the following conditions? You can select more than one option. 
+- Aged 60 or older
+- Asthma
+- Chronic heart disease
+- Chronic kidney disease
+- Chronic liver disease
+- Chronic neurological conditions
+- Chronic respiratory diseases/lung diseases
+- Diabetes
+- Disorder(s) involving immune systems
+- Encephalitis
+- Endocrine Conditions (thyroid, PCOD etc.) 
+- Hypertension
+- Neoplasms
+- Nicotine Dependence
+- Organ transplant
+- Pregnant
+- Rheumatoid arthritis
+- Seriously overweight as per the medical diagnosis
+- Stroke
+- Substance use disorder
+- Weakened immune system
+- {other,size=30} Please specify if there are any other issues
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Random Scales
+# -----------------------------------------------
+
+scale: frequency
+- {score=0} Not at all
+- {score=1} several days
+- {score=2} more than half the days
+- {score=3} nearly every day
+
+scale: frequency3
+- {score=1} I haven’t been doing this at all
+- {score=2} I’ve been doing this a little bit
+- {score=3} I’ve been doing this a medium amount
+- {score=4} I’ve been doing this a lot
+
+# -----------------------------------------------
+
+
+# -----------------------------------------------
+# COVID-19: Incidence
+# -----------------------------------------------
+
+l: covidvaccinestatus
+t: radio
+o: require link
+q: Please select one option that indicates your current COVID-19 vaccination status.
+- Not Vaccinated
+- Partially Vaccinated (one dose only)
+- Fully Vaccinated
+- Fully Vaccinated with one booster dose
+- Fully Vaccinated with two booster doses
+
+l: covidtest
+t: radio
+o: require link
+q: Have you ever been tested positive for COVID-19?
+- Yes (when tested using swab/RTPCR/Scan/antigen/ others) 
+- No (when tested using swab/RTPCR/Scan/Antigen/ others) 
+- Awaiting results (when tested using swab/RTPCR/Scan/Antigen/ others) 
+- Did not get tested
+
+l: covidsuspect
+t: radio
+o: require link
+q: Have you had or suspect you have had symptoms of COVID-19?
+- Yes
+- No
+
+l: symptomsjump
+t: jump
+- if $covidsuspect == 2 then goto vaccinejump
+
+page: begin
+
+l: covidinfectionmonth
+t: textline
+q: When did you experience COVID-19 infection or symptoms? If more than once, mention 2-3 most recent instances. If only once, leave the 'Second' and 'Third' entries blank.
+- {min=1, max=12}<table><tr><td></td><td>Month</td><td>Year</td></tr><tr><td>First</td><td>
+- {min=2019, max=2022}</td><td>
+- {min=1, max=12}</td></tr><tr><td>Second</td><td>
+- {min=2019, max=2022}</td><td>
+- {min=1, max=12}</td></tr><tr><td>Third</td><td>
+- {min=2019, max=2022}</td><td>
+- {min=0,max=0}</td></tr></table><div hidden>
+
+l: close_covidinfectionmonth_table
+t: info
+q: </div>
+
+page: end
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# COVID-19: Severity
+# -----------------------------------------------
+
+l: severityofcovid2
+t: radio
+o: link
+q: Please select one of the following according to the severity of COVID-19 symptoms.
+- <b>Asymptomatic or Presymptomatic Infection:</b> Individuals who test positive for COVID-19 but who have no symptoms that are consistent with COVID-19.
+- <b>Mild Illness:</b> Individuals who have any of the various signs and symptoms of COVID-19 (e.g., fever, cough, sore throat, malaise (a general feeling of discomfort, illness, or uneasiness whose exact cause is difficult to identify), headache, muscle pain, nausea, vomiting, diarrhea, loss of taste and smell) but who do not have shortness of breath, dyspnea, or abnormal chest imaging.
+- <b>Moderate Illness:</b> Individuals who show evidence of lower respiratory disease during clinical assessment or imaging and who have an oxygen saturation (SpO2) ≥94% of room air at sea level.
+- <b>Severe Illness:</b> Individuals who have SpO2 <94% on room air at sea level, a ratio of arterial partial pressure of oxygen to fraction of inspired oxygen (PaO2/FiO2) <300 mm Hg, a respiratory rate >30 breaths/min, or lung infiltrates >50%.
+- <b>Critical Illness:</b> Individuals who have respiratory failure, septic shock, or multiple organ dysfunction.
+
+l: severityofcovidmedication
+t: check
+o: link
+q: Please select the appropriate medical course of action(s) that you have experienced. Select one or more of the following.
+- Home Quarantine/Isolation
+- Home Stay with Medical Care/Support<br><hr><b>Hospitalization:</b>
+- Hospitalization (General Ward/Special Ward)
+- Hospitalization with Intensive Care Unit (ICU)/Intensive Treatment Unit (ITU)/Critical Care Unit (CCU)/Intensive Coronary Care Unit (ICCU)<br><hr><b>Mechanical Support:</b>
+- Continuous Oxygen supplement
+- Oxygen Support but no-continuous requirement 
+- Ventilator support/Invasive mechanical ventilator support
+- High-flow nasal support 
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# COVID-19: Delirium
+# -----------------------------------------------
+
+l: delirium
+t: scale frequency
+o: link
+q: How often did you experience any of the following symptoms after COVID-19 infection? 
+- I had strange experiences that I couldn't explain.
+- I did hear/see things that others cannot.
+- I used to get afraid of anything or anyone.
+- I did feel like people were talking about me or taking special note of me.
+- I did feel like people were bothering/harming me.
+- I was easily distracted by my surroundings.
+- I had vivid and frightening dreams during the night.
+- I had unusual fatigue after exertion.
+- Fatigue interfered with my work, family, or social life.
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# COVID-19: Recovery
+# -----------------------------------------------
+
+l: recoveryperspective
+t: radio
+o: link
+q: Do you feel fully recovered? 
+- Yes
+- No
+- Not sure
+
+l: durationoftreatment
+t: radio
+o: link
+q: Please mention the duration of post-COVID symptoms (e.g., fatigue, loss of taste and smell, etc.) you experienced since the infection onset (in months it took to recover). Choose one which represents the duration of recovery most closely.
+- I am still experiencing post-COVID symptoms<br><hr>
+- less than 1 week
+- 1-2 weeks
+- 3-4 Weeks
+- almost 2 months
+- almost 3 months
+- almost 4 months
+- almost 5 months
+- almost 6 months
+- more than 6 months
+- more than 12 months
+- more than 18 months
+- more than 24 months
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# COVID-19: Vaccination Info
+# -----------------------------------------------
+
+l: vaccinejump
+t: jump
+- if $covidvaccinestatus == 1 then goto closedonepatient
+
+page: begin
+
+l: vaccinecovidsequence
+t: check
+q: When did you experience the COVID19 symptoms? Please select the appropriate option.
+- Before vaccination
+- After partial vaccination (one dose only)
+- After full vaccination (two doses)
+- After full vaccination with one booster dose
+- After full vaccination with two booster doses
+
+l: vacName
+t: check
+q: Which vaccine did you take? Please check all the vaccines you took.
+- Covishield
+- Covaxin
+- Sputnik-V
+- {other,size=30} Not listed? Enter the name here.
+
+l: vacMonth
+t: textline
+q: Please enter the month and year of your first dose of vaccination to the best of your memory. If you do not remember the week, the month, or the year, please leave the corresponding fields empty. For best of the study, we request you to think about the closest week, month, and year of the first vaccination. <br>For example, if I was vaccinated on 14th August in 2021, I would fill Week as 2, Month as 9, and Year 2021.
+- {min=1, max=4}<table><tr><td>Week</td><td>
+- {min=1, max=12}</td></tr><tr><td>Month</td><td>
+- {min=2019, max=2023}</td></tr><tr><td>Year</td><td>
+- {min=0, max=0}</td></tr></table><div hidden>
+
+l: close_vacMonth_table
+t: info
+q: </div>
+
+# l: vacMonth
+# t: range
+# q: Please enter the month and year of your first dose of vaccination to the best of your memory. If you do not remember the month, or the year, please leave the field empty. For best of the study, we request you to think about the closest month and year of the first vaccination. <br>For example, if I was vaccinated in August in 2021, I would fill Month as 9, and Year 2021.
+# - {min=1, max=12}Month
+# - {min=2019, max=2023}Year
+
+page: end
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# COVID-19: Vaccination Side effects
+# -----------------------------------------------
+
+l: vacEffectsExist
+t: radio
+q: Did you experience any side/adverse effects after vaccination?
+- Yes
+- No
+
+l: jumpEffects
+t: jump
+- if $vacEffectsExist == 2 then goto closedonepatient
+
+page: begin
+
+l: vacEffects
+t: check
+q: If you experienced any side/adverse effects after vaccination, please check the boxes below that apply:
+- Fever
+- Chills
+- Fatigue
+- Sore/scratchy throat
+- Muscle pain
+- Joint pain
+- Headache
+- Other pain
+- Redness/swelling at injection site
+- Rash other than at injection site
+- Allergic reaction/anaphylaxis
+- Other
+
+l: vacEffectsDoses
+t: check
+q: Please select the vaccination doses for which you experienced one or more side/adverse effects.
+- First dose
+- Second dose
+- Booster dose 1
+- Booster dose 2
+
+page: end
+page: begin
+
+l: vacEffectsDuration
+t: radio
+q: Please select the duration of the side/adverse effects you experienced.
+- Less than 1 day
+- 1-2 days
+- 3-6 days
+- 7 or more days
+
+l: vacEffectsSeverity
+t: radio
+q: Please select the severity of the side/adverse effects you experienced.
+- Mild
+- Moderate
+- Severe
+
+page: end
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# COVID-19: Related
+# -----------------------------------------------
+
+l: closedonepatient
+t: radio
+o: require link
+q: Has <b>any of your close ones</b> got infected due to covid? If yes, select one of the following according to the severity of COVID19 symptoms (<b>in case of more than one closed one infected, choose the most severe treatment</b>)
+- Not applicable<br><hr>
+- <b>Asymptomatic or Presymptomatic Infection:</b> No symptoms that are consistent with COVID-19.
+- <b>Mild Illness:</b> Individuals who have any of the various signs and symptoms of COVID-19 (e.g., fever, cough, sore throat, headache, muscle pain, nausea, vomiting, diarrhea, loss of taste and smell) or malaise i.e. a general feeling of discomfort, illness, or uneasiness whose exact cause is difficult to identify. But who do not have shortness of breath, dyspnea, or abnormal chest imaging.
+- <b>Moderate Illness:</b> Individuals who show evidence of lower respiratory disease during clinical assessment or imaging and who have an oxygen saturation (SpO2) ≥94% of room air at sea level.
+- <b>Severe Illness:</b> Individuals who have SpO2 <94% on room air at sea level, a ratio of arterial partial pressure of oxygen to fraction of inspired oxygen (PaO2/FiO2) <300 mm Hg, a respiratory rate >30 breaths/min, or lung infiltrates >50%.
+- <b>Critical Illness:</b> Individuals who have respiratory failure, septic shock, or multiple organ dysfunction.
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Health Report
+# -----------------------------------------------
+
+l: healthymessage
+t: info
+q: <b>Note: Our questionnaire is not designed to be used as a diagnostic tool. We recommend visiting a qualified mental health professional for further exploration.</b><br><br>Your scores are as follows:<br><b>Patient Health Questionnaire (PHQ) score =</b> {$phq9_score}, <br> <b>Generalized Anixety Questionnaire (GHQ) score =</b> {$gad7_score},<br><b>Trait Anxiety (TA) score =</b> {$stai_t_score}<br>  <br><br>PHQ score < 15, and/or GAD score < 10, and/or TA score <a 14 indicate no point of immediate concern regarding mental health.<br><br>PHQ score >= 15, and/or GAD score >= 10, and/or TA score >= 14 suggest some points of concern regarding mental health. <br><br>As mentioned, our questionnaires are not designed to be used as diagnostic tools. We recommend visiting qualified mental health professionals for further exploration. You can share the brief of our research (as shared with you) with the professionals and he/she/they can guide you further. <br><br><br>You can also reach us for any further queries and research brief at (mention <b>IMWBS</b> in the mail subject): <br><br><b>vivek.pamnani@research.iiit.ac.in</b> (research student) or <b>priyanaka.srivastava@iiit.ac.in</b> (principal investigator) <br><br><br>Thank you for your invaluable time. Now just one last question is to be filled on the next page.<br><br>Take care, and keep safe and healthy.
+
+l: jump_suicide
+t: jump
+- if $phq9.9 == 0 then goto validate_upi
+
+l: healthymessage_suicide
+t: info
+q: Upon reviewing the assessment, we encountered data that has raised our attention and care. Considering this, we advise you to seek the support and guidance of a qualified mental health professional who can provide valuable assistance and address any concerns you may have. <br><br>Please click the button below to proceed.
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Validator
+# -----------------------------------------------
+
+l: validate_upi
+t: textline
+o: link
+q: <p>That's the end of the survey! Enter the validation code below and click continue to end the survey. :) </p><p>Please enter the <b>validation code</b> you received on our website. You can switch to the website browser tab to refer the code.</p>
+- {require, maxchar=12, length=28, size=28} Validation Code 
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# COWIN!
+# -----------------------------------------------
+
+page: begin
+
+l: vacMonthCowin
+t: textline
+q: If you could not remember the month/year of your first dose of vaccination and skipped the question, consider visiting <a href="https://selfregistration.cowin.gov.in"/>https://selfregistration.cowin.gov.in</a> and check your vaccination history. For example, if I was vaccinated on 14th August in 2021, I would fill Week as 2, Month as 9, and Year 2021. If you answered previously or do not wish to answer it, you may continue to the next question.
+- {min=1, max=4}<table><tr><td>Week</td><td>
+- {min=1, max=12}</td></tr><tr><td>Month</td><td>
+- {min=2019, max=2023}</td></tr><tr><td>Year</td><td>
+- {min=0, max=0}</td></tr></table><div hidden>
+
+l: close_vacMonthCowin_table
+t: info
+q: </div>
+
+page: end
+
+# -----------------------------------------------
+
+# -----------------------------------------------
+# Dummy question. DO NOT DELETE!
+# -----------------------------------------------
+l: dummy
+t: info
+q: Thank you for your time. If you have any feedback, please mail to the following email address with 'IMWBS' in the subject: vivek.pamnani@research.iiit.ac.in
+# -----------------------------------------------

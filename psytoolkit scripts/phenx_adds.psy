@@ -1,0 +1,188 @@
+# marital status
+l: maritalstatus
+t: radio
+o: require
+q: Are you...
+- Married
+- Divorced
+- Widowed
+- Separated
+- Never married
+- A member of an unmarried couple
+
+# COVID symptoms link: https://www.phenxtoolkit.org/protocols/view/940101?origin=subcollection
+l: covidsymptoms
+t: check
+q: Please select any symptoms you experienced in the past few months.
+- Decrease in appetite
+- Nausea and/or vomiting
+- Diarrhoea
+- Abdominal pain/tummy ache
+- Runny nose
+- Sneezing
+- Blocked nose
+- Sore eyes
+- Loss of sense of smell
+- Loss of sense of taste
+- Sore throat
+- Hoarse voice
+- Headache (if more often or worse than usual)
+- Dizziness
+- Shortness of breath affecting normal activities
+- New persistent cough
+- Tightness in the chest
+- Chest pain
+- Fever (feeling too hot)
+- Chills (feeling too cold)
+- Difficulty sleeping
+- Felt more tired than normal
+- Severe fatigue (e.g. inability to get out of bed)
+- Numbness or tingling somewhere in the body
+- Feeling of heaviness in arms or legs
+- Achy muscles
+
+# DSM-5: https://www.phenxtoolkit.org/protocols/view/610201?origin=subcollection
+scale: scaleDSM5
+- {score=0} None <br> not at all
+- {score=1} Slight <br> less than day or two
+- {score=2} Mild <br> several days
+- {score=3} Moderate <br> more than half the days
+- {score=4} Severe <br> Nearly every day
+
+l: dsm5
+t: scale scaleDSM5
+o: link width 50%
+q: The questions below ask about things that might have bothered you. For each question, mark the number that best describes how much (or how often) you have been bothered by each problem during the past TWO (2) WEEKS.
+- Little interest or pleasure in doing things?
+- Feeling down, depressed, or hopeless?
+- Feeling more irritated, grouchy, or angry than usual?
+- Sleeping less than usual, but still have a lot of energy?
+- Starting lots more projects than usual or doing more risky things than usual?
+- Feeling nervous, anxious, frightened, worried, or on edge?
+- Feeling panic or being frightened?
+- Avoiding situations that make you anxious?
+- Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?
+- Feeling that your illnesses are not being taken seriously enough?
+- Thoughts of actually hurting yourself?
+- Hearing things other people couldn’t hear, such as voices even when no one was around?
+- Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?
+- Problems with sleep that affected your sleep quality over all?
+- Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?
+- Unpleasant thoughts, urges, or images that repeatedly enter your mind?
+- Feeling driven to perform certain behaviors or mental acts over and over again?
+- Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?
+- Not knowing who you really are or what you want out of life?
+- Not feeling close to other people or enjoying your relationships with them?
+- Drinking at least 4 drinks of any kind of alcohol in a single day?
+- Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?
+- Using any of the following medicines ON YOUR OWN, that is, without a doctor’s prescription, in greater amounts or longer than prescribed [e.g., painkillers (like Vicodin), stimulants (like Ritalin or Adderall), sedatives or tranquilizers (like sleeping pills or Valium), or drugs like marijuana, cocaine or crack, club drugs (like ecstasy), hallucinogens (like LSD), heroin, inhalants or solvents (like glue), or methamphetamine (like speed)]?
+
+
+# Coping with COVID-19: https://www.phenxtoolkit.org/protocols/view/960501?origin=subcollection
+
+scale: scaleCope
+- {score=0} Not at all/didn't try this
+- {score=1} Slightly
+- {score=2} Somewhat
+- {score=3} Moderately
+- {score=4} Very much
+
+l: cope
+t: scale scaleCope
+o: link width 40%
+q: Which of the following strategies [have been/were] helpful to YOU druring the COVID-19 outbreak?
+- Texting, calling or video-calling family members or friends.
+- Talkign to therapist.
+- Exercising/walking
+- Cooking/baking
+- Arts and crafts projects
+- Cleaning/doing household chores
+- Playing games with faimly members
+- Playing online games
+- Virtual entertainment (concerts, live shows, srports, museiusm, etc.)
+
+Other (specify) ____
+
+l: positiveimpact
+t: radio
+o: link
+q: Overall, do you think the COVID-19 outbreak has had a positive impaoct on your life?
+- No positive impact
+- Small positive impact
+- Moderate/medium positive impact- Large positive impact.
+
+## IF CHILDREN
+
+l: childcope
+t: scale scaleCope
+o: link width 40%
+q: Which of the following strategies [have been/were] helpful to YOUR CHILD while staying at home because of the COVID-19 outbreak?
+- Texting, calling, or video-calling family memebers or friends
+- Virtual learning/School
+- Talking to therapist
+- Exercising/walking
+- Cooking/baking
+- Arts and crafts projects
+- Playing board games, cards with family members
+- Playing online games
+- Virtual entertainment (concerts, live shows, srports, museiusm, etc.)
+
+Other (specify) ____
+
+# Social Isolation: https://www.phenxtoolkit.org/protocols/view/181001 (link to 3 item one in the link)
+
+l: loneliness1
+t: radio
+q: First, how often do you feel that you lack companionship: Hardly ever, some of the time, or often?
+- Hardly Ever
+- Some of the Time
+- Often
+
+l: loneliness2
+t: radio
+q: How often do you feel left out: Hardly ever, some of the time, or often?
+- Hardly Ever
+- Some of the Time
+- Often
+
+l: loneliness3
+t: radio
+q: How often do you feel isolated from others? (Is it hardly ever, some of the time, or often?)
+- Hardly Ever
+- Some of the Time
+- Often
+
+
+# PSS (Perceived Stress Scale - 10)
+scale: scalePSS
+- {score=0} Never
+- {score=1} Almost Never
+- {score=2} Sometimes
+- {score=3} Fairly Often
+- {score=4} Very Often
+
+l: pss
+t: scale scalePSS
+q: The questions in this scale ask you about your feelings and thoughts during the last month. In each case, you will be asked to indicate by marking how often you felt or thought a certain way.
+- In the last month, how often have you been upset because of something that happened unexpectedly?
+- In the last month, how often have you felt that you were unable to control the important things in your life?
+- In the last month, how often have you felt nervous and stressed?
+- In the last month, how often have you felt confident about your ability to handle your personal problems?
+- In the last month, how often have you felt that things were going your way?
+- In the last month, how often have you found that you could not cope with all the things that you had to do?
+- In the last month, how often have you been able to control irritations in your life?
+- In the last month, how often have you felt that you were on top of things?
+- In the last month, how often have you been angered because of things that happened that were outside of your control?
+- In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?
+
+
+# Additional questionnaires
+Protocol - Effects of COVID-19 Outbreak - Adult: https://www.phenxtoolkit.org/protocols/view/960201
+Medical history: https://www.phenxtoolkit.org/protocols/view/161301
+Protocol - Vulnerability and Exposure to COVID-19: https://www.phenxtoolkit.org/protocols/view/940201?origin=subcollection
+Protocol - COVID-19 Related Information and Trust in News and Government Institutions: https://www.phenxtoolkit.org/protocols/view/950201?origin=subcollection
+Protocol - Media Use During COVID-19: https://www.phenxtoolkit.org/protocols/view/950101?origin=subcollection
+Protocol - COVID-19 and Mental Health Impacts: https://www.phenxtoolkit.org/protocols/view/960101?origin=subcollection
+Protocol - Quality of Life - Adult: https://www.phenxtoolkit.org/protocols/view/221302
+
+

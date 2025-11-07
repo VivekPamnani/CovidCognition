@@ -1,0 +1,652 @@
+# UNIQUE ID
+
+page: begin
+
+l:
+t: info
+q: Hello. Before you start the survey, you must generate a 6 character unique ID. It is very simple, and has 3 parts: <br>
+1. first two initials (lowercase) of your first name <br>
+2. first two initials (lowercase) of your last name <br>
+3. last two digits of your birth year <br>
+<br>
+For example, my name is Vivek Pamnani, and I was born in the year 1999. My unique ID will be vipa99.
+
+l: uid_1
+t: textline
+o: require link
+q: First 2 initials of first name. For example, my first name is "Vivek" so here I would fill "vi". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_2
+t: textline
+o: require link
+q: First 2 initials of last name. For example, my last name is "Pamnani" so here I would fill "pa". 
+- {require, maxchar=2, length=2, size=2}
+
+l: uid_3
+t: textline
+o: require link
+q: Last 2 digits of your birth year. For example, my birth year is 1999, so here I would fill "99".
+- {require, min=0, max=99, length=2, size=2}
+
+l:
+t: info
+o: link
+q: <b>Why are we asking you to do this?</b><br>
+This unique ID is so we can link your survey response data to any follow-up surveys without collecting any of your personal information.
+
+page: end
+
+l: session_num
+t: set
+- calc 1
+
+# DEMOGRAPHICS
+
+page: begin
+
+l: gender
+t: radio
+o: require link
+q: To which gender identity do you mostly identify?
+- Man
+- Woman
+- Transgender Woman
+- Transgender Man
+- Non-Binary Gender
+- Prefer not to say
+- {other,size=30} Prefer to self-describe 
+
+l: age
+t: textline
+o: require link
+q: How old are you?
+- {min=18,max=70}
+
+page: end
+
+l: region
+t: radio
+o: require link
+q: What kind of area do you live in?
+- City
+- Sub-urban
+- Rural
+
+# l: state
+# t: check
+# o: require link
+# q: Choose one or more States/Union territories where you stayed more than <b>two weeks</b> after the onset of the second wave of COVID19 or during the peak of COVID19 in India.
+# - Andhra Pradesh (AP)
+# - Arunachal Pradesh (AR)
+# - Assam (AS)
+# - Bihar (BR)
+# - Chhattisgarh (CG)
+# - Goa (GA)
+# - Gujarat (GJ)
+# - Haryana (HR)
+# - Himachal Pradesh (HP)
+# - Jammu and Kashmir (JK)
+# - Jharkhand (JH)
+# - Karnataka (KA)
+# - Kerala (KL)
+# - Madhya Pradesh (MP)
+# - Maharashtra (MH)
+# - Manipur (MN)
+# - Meghalaya (ML)
+# - Mizoram (MZ)
+# - Nagaland (NL)
+# - Odisha(OR)
+# - Punjab (PB)
+# - Rajasthan (RJ)
+# - Sikkim (SK)
+# - Tamil Nadu (TN)
+# - Telangana (TS)
+# - Tripura (TR)
+# - Uttar Pradesh (UP)
+# - Uttarakhand (UK)
+# - West Bengal (WB) <br><hr><b>Union Territories</b>
+# - Andaman and Nicobar Islands(AN)
+# - Chandigarh (CH)
+# - Dadra and Nagar Haveli (DN)
+# - Daman and Diu (DD)
+# - National Capital Territory of Delhi (DL)
+# - Lakshadweep (LD)
+# - Pondicherry (PY)
+
+l: employment
+t: check
+o: require 1
+q: Choose the option that best describes your employment status.
+- Working (full time)
+- Working (part-time)
+- Not working (on a leave) 
+- Not working (looking for work)
+- Not working (retired)
+- Not working (student)
+- Not working (other) 
+- Volunteer workers
+- Casual and temporary employees
+- Home maker
+- Home-keeping
+- Trainees/apprentices 
+- Employee on probation 
+- Foreign Employees 
+- Contract / Subcontract workers 
+
+l: education
+t: radio
+o: link
+q: Select the option which best describes your latest education status.
+- No Formal School Education
+- Vocational Education or Skill Training, like Carpentry, Mechanic skill learning <br><hr>
+- <= Level IV/V
+- Level VI - Level X 
+- Level XI - Level XII or Higher Secondary 
+- Graduation 
+- Post Graduation 
+- Diploma
+- PhD
+- Professional Courses, like MBA
+
+page: begin
+
+l: message2
+t: info
+q: The following questions are related to your family member. Please read the questions carefully and choose the most appropriate description or option.
+
+l: mentalhealthclosed
+t: radio
+o: require link
+q: Have any of your family members or relatives been diagnosed with a mental illness or psychological health issues (e.g., anxiety or stress)?
+- Yes
+- No
+
+page: end
+
+l: jump1
+t: jump
+- if $mentalhealthclosed == 2 then goto message1
+
+page: begin
+
+l: mentalhealthclosedgender
+t: radio
+o: link
+q: Please indicate the gender of the family member or relative who has been diagnosed with mental illness.
+- Man
+- Woman
+- Transgender woman
+- Transgender Man
+- Non-Binary Gender
+- Prefer not to say
+- {other,size=30} Prefer to self-describe
+
+l: mentalhealthclosedrelation
+t: radio
+o: require link
+q: How are you related to the family member or relative who has been diagnosed with mental illness? If you had more than one family member affected due to mental illness, please select the option that describes the <b>closest relationship.</b>
+- Sibling
+- Cousin
+- Parent
+- Grand Parent
+- Uncle
+- Aunt
+- Partner
+- Spouse
+- {other,size=30} Prefer to self-describe
+
+l: mentalhealthclosedrelationliving
+t: radio
+o: link
+q: Does this related member live with you in your household/hostel room ?
+- Yes
+- No
+
+page: end
+
+page: begin
+
+l:
+t: info
+q: If you cannot answer any of the questions on this page, you may skip those questions and continue.
+
+l: mentalhealthclosedrelationdiagnosis
+t: check
+o: link free
+q: If known, please describe the diagnosis of the mental illness of the family member or relative by selecting one or more of the options else click continue.
+- Depression
+- Mania/Bipolar disorder
+- Psychotic disorders (including schizophrenia)
+- Anxiety disorder
+- Posttraumatic stress disorder
+- Eating disorder
+- Compulsive disorder (OCD)
+- Substance abuse or Addiction disorder
+- Attention disorder (ADD or ADHD)
+- Somatoform disorder
+- Personality disorder
+- Autism Spectrum Disorder (including Asperger's Syndrome)
+- Cognitive disorder/dementia
+- {other,size=30} Please specify if there are any other issues
+
+l: mentalhealthclosedrelationtreatment
+t: check
+o: link free
+q: If known, please describe the treatment of the mental illness that was required by the family member or relative. You can choose multiple options if required.
+- Psychotherapy or counselling
+- Medication
+- Hospitalization
+- {other,size=30} Prefer to self-describe
+
+l: mentalhealthclosedrelationdurationoftreatment
+t: textline
+o: link free
+q: If known, mention the duration (in months) of the treatment of mental illness for the family member or relative. (For eg 6)
+- {stream,size=30}
+
+page: end
+
+l: mentalhealthclosedrelationtoday
+t: radio
+o: require link
+q: If known, mention if the treatment of mental illness for the family member or relative is continuing till date.
+- Yes
+- No
+- Not sure
+
+page: begin
+
+l: message1
+t: info
+q: The following questions are regarding your health conditions. Please read the questions carefully and choose the most appropriate description or option. 
+
+l: mentalhealthhadhelp
+t: radio
+o: require link
+q: Have you ever sought psychological help from professionals like therapists or psychiatrists before the COVID-19 pandemic?
+- Yes
+- No
+
+page: end
+
+l: jump2
+t: jump
+- if $mentalhealthhadhelp == 2 then goto mentalhealthseekinghelp
+
+page: begin
+
+l: mentalhealthpersonaldiagnosis
+t: check
+o: link
+q: Did you have any of the following conditions? If known, please select one or more of the options else click continue.
+- Depression
+- Mania/Bipolar disorder
+- Psychotic disorders (including schizophrenia)
+- Anxiety disorder
+- Posttraumatic stress disorder
+- Eating disorder
+- Compulsive disorder (OCD)
+- Substance abuse or Addiction disorder
+- Attention disorder (ADD or ADHD)
+- Somatoform disorder
+- Personality disorder
+- Autism Spectrum Disorder (including Asperger's Syndrome)
+- Cognitive disorder/dementia
+- {other,size=30} Please specify if there are any other issues
+
+
+l: mentalhealthpersonaltreatment
+t: check
+o: link
+q: If you have consulted the professional/s, please describe the kind of mental health treatment(s) you required. You can choose multiple options if required.
+- Psychotherapy/counselling
+- Psychiatric medication
+- Hospitalization
+- {other,size=30} Prefer to self-describe
+
+page: end
+
+l: mentalhealthinformation
+t: info
+q: Now, we will present the questions inquiring about your current health status. Please read the questions carefully and choose the option that best describes your situation or condition.
+
+l: mentalhealthseekinghelp
+t: radio
+o: require link
+q: Did you seek mental health treatment/help from mental health professionals currently?
+- Yes
+- No
+
+l: mentalhealthxyz
+t: jump
+- if $mentalhealthseekinghelp == 2 then goto physhealth
+
+l: mentalhealthmedicinestatus
+t: radio
+o: require link
+q: Are you currently taking any psychiatric medicine?
+- Yes
+- No
+
+
+l: mentalhealthhavinghelp
+t: check
+o: require link
+q: Are you currently consulting any psychotherapist or counsellor? If yes, how often do you meet a psychotherapist/ counsellor? <b>Choose “Not Applicable” if you are not consulting any psychological health professionals.</b>
+- Not Applicable <br><br><hr>
+- SOS - emergency/need basis
+- Once a month
+- Twice a month
+- Almost every week/Quite Frequently 
+- Once in 2 months 
+- Once in 3 months
+- Once in 5 months 
+- Once in 6 months
+
+l: physhealth
+t: check
+o: link
+q: Do you have any health issues related to the following conditions? You can select more than one option. 
+- Aged 60 or older
+- Asthma
+- Chronic heart disease
+- Chronic kidney disease
+- Chronic liver disease
+- Chronic neurological conditions
+- Chronic respiratory diseases/lung diseases
+- Diabetes
+- Disorder(s) involving immune systems
+- Encephalitis
+- Endocrine Conditions (thyroid, PCOD etc.) 
+- Hypertension
+- Neoplasms
+- Nicotine Dependence
+- Organ transplant
+- Pregnant
+- Rheumatoid arthritis
+- Seriously overweight as per the medical diagnosis
+- Stroke
+- Substance use disorder
+- Weakened immune system
+- {other,size=30} Please specify if there are any other issues
+
+l: disc
+t: info
+q: Hello <br>
+In this experiment, you will be performing 3 tasks (in random order): <br>
+1. N-back task <br>
+2. Stroop task<br>
+3. MST <br>
+For each section you will be provided appropriate instructions to proceed with the task.
+
+random: begin
+
+l: nback
+t: experiment
+- allback
+
+l: stroop
+t: experiment
+- stroop_fin
+
+l: mst
+t: experiment
+- MST_40
+
+random: end
+
+l: message5
+t: info
+q: You made it! Thank you for completing the experiments. <br><br> Now for the last part of the survey, you will be asked questions pertaining to your well-being, general lifestyle/condition and impact of COVID-19 virus (if any).
+
+### ---- PANAS
+
+scale: scalePanas
+- {score=0} very slightly <br> or not at all
+- {score=1} a little
+- {score=2} moderately
+- {score=3} quite a bit
+- {score=4} extremely
+
+scale: scale_PHQ_GAD
+- {score=0} Not at all
+- {score=1} Several days
+- {score=2} More than half the days
+- {score=3} Nearly every day
+
+# 1,2,4,6,9 are NA
+# 3,5,7,8,10 are PA
+l: panas
+q: Thinking about yourself and how you have been <b>feeling</b> recently, <em>to what extent</em> have you felt:
+o: require link width 50%
+t: scale scalePanas
+- {reverse} Upset
+- {reverse} Hostile
+- Alert
+- {reverse} Ashamed
+- Inspired
+- {reverse} Nervous
+- Determined
+- Attentive
+- {reverse} Afraid
+- Active
+
+l: phq
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: require link width 50%
+t: scale scale_PHQ_GAD
+- Little interest or pleasure in doing things
+- Feeling down, depressed, or hopeless
+
+l: gad
+q: Over the last 2 weeks, how often have you been bothered by the following problems?
+o: require link width 50%
+t: scale scale_PHQ_GAD
+- Feeling nervious, anxious, or on edge
+- Not being able to stop or control worrying
+
+l:
+t: info
+q: Thanks for sharing your responses; now we are in the last phase of the study. Here we will ask you some covid pandemic related questions. We request you to read the questions carefully and register your response kindly.
+
+page: begin
+
+### ---- Living conditions
+
+l: covidvaccinestatus
+t: radio
+o: require link
+q: Please select one option that indicates your current COVID19 vaccination status.
+- Not Vaccinated
+- Partially Vaccinated
+- Fully Vaccinated
+- Fully Vaccinated + Booster Dose
+
+l: covidvaccine
+t: radio
+o: require link
+q: Please select the vaccine that you took.
+- Covaxin
+- Covidshield/AstraZeneca
+- Sputnik
+- {other,size=30} Other
+
+
+page: end
+
+
+#### --- unhealthy behaviours
+
+scale: changes
+- {score=0} Decreased greatly
+- {score=1} Decreased slightly
+- {score=2} Stayed the same
+- {score=3} Increased slightly
+- {score=4} Increased greatly
+
+l: unhealthybehaviour
+t: scale changes
+o: link width 50%
+q: Describe the change in frequency of the following, especially after the pandemic?
+- Average daily time on the internet other than work or education (social media, binge-watching shows etc.)
+- Alcohol/Drug/ Tobacco Cigarettes use
+- {reverse} Exercise
+- {reverse} Meditation
+
+
+l: bogusques1
+t: radio
+q: If yesterday was Friday, what is the day after tomorrow?
+- Saturday
+- Holiday
+- Thursday
+- Sunday
+- Great
+- Not sure
+
+#### --- Personal Impact
+
+l: covidsuspect
+t: radio
+o: require link
+q: Have you had or suspect you have had symptoms of COVID-19?
+- Yes
+- No
+
+l: jump199
+t: jump
+- if $covidsuspect == 2 then goto covidtest
+
+l: severityofcovid2
+t: radio
+o: link
+q: Please select one of the following according to the severity of COVID19 symptoms.
+- <b>Asymptomatic or Presymptomatic Infection:</b> Individuals who test positive for SARS-CoV-2 using a virologic test (i.e., a nucleic acid amplification test [NAAT] or an antigen test) but who have no symptoms that are consistent with COVID-19.
+- <b>Mild Illness:</b> Individuals who have any of the various signs and symptoms of COVID-19 (e.g., fever, cough, sore throat, malaise (a general feeling of discomfort, illness, or uneasiness whose exact cause is difficult to identify), headache, muscle pain, nausea, vomiting, diarrhea, loss of taste and smell) but who do not have shortness of breath, dyspnea, or abnormal chest imaging.
+- <b>Moderate Illness:</b> Individuals who show evidence of lower respiratory disease during clinical assessment or imaging and who have an oxygen saturation (SpO2) ≥94% on room air at sea level.
+- <b>Severe Illness:</b> Individuals who have SpO2 <94% on room air at sea level, a ratio of arterial partial pressure of oxygen to fraction of inspired oxygen (PaO2/FiO2) <300 mm Hg, a respiratory rate >30 breaths/min, or lung infiltrates >50%.
+- <b>Critical Illness:</b> Individuals who have respiratory failure, septic shock, or multiple organ dysfunction.
+
+l: recoveryperspective
+t: radio
+o: require link
+q: Do you feel fully recovered? 
+- Yes
+- No
+- Not sure
+
+### --- delirium
+
+scale: frequency
+- {score=0} Not at all
+- {score=1} several days
+- {score=2} more than half the days
+- {score=3} nearly every day
+
+scale: frequency3
+- {score=1} I haven’t been doing this at all
+- {score=2} I’ve been doing this a little bit
+- {score=3} I’ve been doing this a medium amount
+- {score=4} I’ve been doing this a lot
+
+l: delirium
+t: scale frequency
+o: link
+q: How often did you experience any of the following symptoms after COVID contraction or COVID infection? 
+- I had strange experiences that I couldn’t explain.
+- I did hear/see things that others cannot.
+- I used to get afraid of anything or anyone.
+- I did feel like people were talking about you or taking special note of you.
+- I did feel like people were bothering/harming you.
+- I was easily distracted by the stimuli from the environment.
+- I had vivid and frightening dreams during the night.
+- I felt sleepy/tired during the day.
+- I had unusual fatigue after exertion
+- I was bothered by the fatigue 
+- Fatigue interfered with my work, family, or social life
+- Mentally, I felt exhausted 
+
+l: covidtest
+t: radio
+o: require link
+q: Were you ever tested positive for COVID-19?
+- Yes
+- No/don’t know/awaiting results
+
+l: jump4
+t: jump
+- if $covidtest == 2 then goto closedonepatient
+
+page: begin
+
+l: severityofcovid
+t: range
+o: link
+q: Would you please describe the severity of symptoms.
+- {min=1,max=9,left=no symptoms at all,right=severe, start=5}
+
+
+l: severityofcovidmedication
+t: check
+o: link
+q: Please select the appropriate medical course of action(s) that you have experienced. Select one or more of the following.
+- Home Quarantine/Isolation
+- Home Stay with Medical Care/Support<br><hr><b>Hospitalization:</b>
+- Hospitalization (General Ward/Special Ward)
+- Hospitalization with Intensive Care Unit (ICU)/Intensive Treatment Unit (ITU)/Critical Care Unit (CCU)/Intensive Coronary Care Unit (ICCU)<br><hr><b>Mechanical Support:</b>
+- Continuous Oxygen supplement
+- Oxygen Support but no-continuous requirement 
+- Ventilator support/Invasive mechanical ventilator support
+- High-flow nasal support 
+
+l: covidinfectionmonth
+t: check
+o: link
+q: When did you test positive for COVID infection? When did you experience covid infection or symptoms? If more than once, mention 2-3 dates (year and month) e.g. 2020 January as 2020/01).
+- [YYYY/MM] 
+- [YYYY/MM] 
+- [YYYY/MM] 
+
+l: durationoftreatment
+t: radio
+o: link
+q: Please mention the duration of post-COVID symptoms (e.g., fatigue, loss of taste and smell, etc.) you experienced since the infection onset (in months it took to recover). Choose one which represents the duration of recovery most closely.
+- I am still experiencing post-COVID symptoms<br><hr>
+- less than 1 week
+- 1-2 weeks
+- 3-4 Weeks
+- almost 2 months
+- almost 3 months
+- almost 4 months
+- almost 5 months
+- almost 6 months
+- more than 6 months
+
+page: end
+
+l: closedonepatient
+t: radio
+o: require link
+q: Has <b>any of your close ones</b> got infected due to covid? If yes, select one of the following according to the severity of COVID19 symptoms (<b>in case of more than one closed one infected, choose the most severe treatment</b>)
+- Not applicable<br><hr>
+- <b>Asymptomatic or Presymptomatic Infection:</b> No symptoms that are consistent with COVID-19.
+- <b>Mild Illness:</b> Individuals who have any of the various signs and symptoms of COVID-19 (e.g., fever, cough, sore throat, headache, muscle pain, nausea, vomiting, diarrhea, loss of taste and smell) or malaise i.e. a general feeling of discomfort, illness, or uneasiness whose exact cause is difficult to identify. But who do not have shortness of breath, dyspnea, or abnormal chest imaging.
+- <b>Moderate Illness:</b> Individuals who show evidence of lower respiratory disease during clinical assessment or imaging and who have an oxygen saturation (SpO2) ≥94% of room air at sea level.
+- <b>Severe Illness:</b> Individuals who have SpO2 <94% on room air at sea level, a ratio of arterial partial pressure of oxygen to fraction of inspired oxygen (PaO2/FiO2) <300 mm Hg, a respiratory rate >30 breaths/min, or lung infiltrates >50%.
+- <b>Critical Illness:</b> Individuals who have respiratory failure, septic shock, or multiple organ dysfunction.
+
+page: begin
+
+
+l: finalmessage
+t: info
+q: That's the end of the survey! Enter your UPI address below and click continue to end the survey. :)
+
+l: upi
+t: textline
+o: link
+q: Please provide a UPI ID to transfer Rs 200/- for incentive.<br><br>NOTE: In case you do not wish to provide UPI ID (and hence, forego your renumeration), you can click continue to move forward. Thanks!
+- 
+
+page: end
